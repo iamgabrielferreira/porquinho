@@ -98,7 +98,7 @@ public class Usuario {
                     "O Porquinho não permite Usuário sem email."
             );
         }
-        else if (!em.contains("@")) { // ! -> operador lógico NOT | contains() -> verifica se existe determinado conteúdo na String
+        else if (!em.matches("^[^@.]+@[^@.]+\\.com$")) { // ! -> operador lógico NOT | contains() -> verifica se existe determinado conteúdo na String
             throw new IllegalArgumentException(
                     "O Porquinho não permite Email sem @."
             );
@@ -109,7 +109,16 @@ public class Usuario {
     }
 }
 
-
-
-//static final: um único valor compartilhado por todos os usuários e que não pode mudar.
-//final: cada usuário pode ter seu próprio valor, mas esse valor não pode mudar depois de definido.
+/*
+ * REGEX PARA VALIDAÇÃO DE EMAIL:
+ *
+ * "^[^@.]+@[^@.]+\\.com$"
+ *
+ * ^       -> Indica o início da String.
+ * [^@.]+  -> Exige um ou mais caracteres diferentes de @ e .
+ * @       -> Exige a presença do símbolo @.
+ * [^@.]+  -> Exige um ou mais caracteres diferentes de @ e .
+ * \\.     -> Exige um ponto literal (.) na String.
+ * com     -> Exige o texto "com".
+ * $       -> Indica o final da String.
+ */
