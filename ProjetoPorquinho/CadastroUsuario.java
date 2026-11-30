@@ -26,7 +26,6 @@ public class CadastroUsuario {
 
             } catch (IllegalArgumentException e) {
                 System.out.println(e.getMessage());
-                scanner.nextLine();
             }
         }
         return usuario;
