@@ -79,7 +79,7 @@ public class Usuario {
 
         if (tel.length() < 10 || tel.length() > 11) {
             throw new IllegalArgumentException(
-                    "O telefone não contém digitos sufucientes."
+                    "Telefone deve conter entre 10 e 11 dígitos."
             );
         }
         else {
