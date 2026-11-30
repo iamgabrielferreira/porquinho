@@ -15,9 +15,9 @@ public class Menu {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 
-        Porquinho porquinho = new Porquinho();
+        Usuario usuario = CadastroUsuario.cadastrarUsuario(scanner);
 
-        exibirBoasVindas();
+        exibirBoasVindas(usuario);
 
         int opcao = 0;
         while (opcao != SAIR) {
@@ -25,15 +25,15 @@ public class Menu {
 
             opcao = lerOpcao(scanner);
 
-            executarOpcao(opcao, porquinho, scanner);
+            executarOpcao(opcao, usuario, scanner);
         }
 
         scanner.close();
     }
 
-    private static void exibirBoasVindas() {
+    private static void exibirBoasVindas(Usuario usuario) {
         System.out.println("================================");
-        System.out.println(" BEM-VINDO AO PORQUINHO");
+        System.out.println(" BEM-VINDO, " + usuario.getNome());
         System.out.println("================================");
         System.out.println();
     }
@@ -71,10 +71,13 @@ public class Menu {
 
     private static void executarOpcao(
             int opcao,
-            Porquinho porquinho,
+            Usuario usuario,
             Scanner scanner) {
 
+        Porquinho porquinho = usuario.getPorquinho();
+
         switch (opcao) {
+
             case ALIMENTAR_PORQUINHO ->
                     AlimentarPorquinho.alimentarPorquinho(porquinho, scanner);
 
