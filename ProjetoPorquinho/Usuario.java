@@ -2,12 +2,12 @@ import java.time.LocalDateTime;
 
 public class Usuario {
     private static int proximoId = 1; // provisório
-    private int id; // atributo
+    private final int id; // atributo
     private String nome;
     private static final String COD_PAIS = "+55";
     private String telefone;
     private String email;
-    private LocalDateTime dataAcesso;
+    private final LocalDateTime dataAcesso;
     private Porquinho porquinho;
 
 
@@ -101,8 +101,3 @@ public class Usuario {
         }
     }
 }
-
-
-
-//static final: um único valor compartilhado por todos os usuários e que não pode mudar.
-//final: cada usuário pode ter seu próprio valor, mas esse valor não pode mudar depois de definido.
