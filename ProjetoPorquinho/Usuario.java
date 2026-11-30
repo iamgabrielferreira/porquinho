@@ -8,7 +8,7 @@ public class Usuario {
     private String telefone;
     private String email;
     private final LocalDateTime dataAcesso;
-    private Porquinho porquinho;
+    private final Porquinho porquinho;
 
 
     public Usuario(String nome, String telefone, String email) {
