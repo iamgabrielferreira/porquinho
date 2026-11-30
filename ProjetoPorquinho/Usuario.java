@@ -50,7 +50,7 @@ public class Usuario {
         }
         if (n == null || n.isEmpty()) {
             throw new IllegalArgumentException(
-                    "O Porquinho não permite Usuário sem nome."
+                    "O Porquinho não permite Usuário sem nome." 
             );
         }
         else {
@@ -73,7 +73,7 @@ public class Usuario {
 
         if (tel.isEmpty()) {
             throw new IllegalArgumentException(
-                    "O Porquinho não permite telefone sem números."
+                    "O Porquinho não permite telefone sem números."  // remove tudo que não é dígito
             );
         }
         else {
