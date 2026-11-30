@@ -54,7 +54,7 @@ public class Usuario {
             );
         }
         else {
-            nome = n.strip();
+            nome = n;
         }
     }
 
@@ -77,7 +77,7 @@ public class Usuario {
             );
         }
         else{
-            telefone = tel.strip();
+            telefone = tel;
         }
     }
 
@@ -97,7 +97,12 @@ public class Usuario {
             );
         }
         else {
-            email = em.strip();
+            email = em;
         }
     }
 }
+
+
+
+//static final: um único valor compartilhado por todos os usuários e que não pode mudar.
+//final: cada usuário pode ter seu próprio valor, mas esse valor não pode mudar depois de definido.
