@@ -5,11 +5,13 @@ public class CadastroUsuario {
 
         Usuario usuario = null;
 
+        System.out.println("=== CADASTRO DE USUÁRIO ===");
+        System.out.println();
+        System.out.println("Seja bem-vindo(a) ao Porquinho!");
+        System.out.println("Antes de começar a economizar, vamos nos conhecer.");
+        System.out.println();
+        
         while (usuario == null) {
-            System.out.println("=== CADASTRO DE USUÁRIO ===");
-            System.out.println();
-            System.out.println("Seja bem-vindo(a) ao Porquinho!");
-            System.out.println("Antes de começar a economizar, vamos nos conhecer.");
             System.out.println("Como podemos chamar você?: ");
             String nome = scanner.nextLine();
 
