@@ -16,11 +16,15 @@ public class CadastroUsuario {
         System.out.println("E qual é o seu melhor email para contato?: ");
         String email = scanner.nextLine();
 
-        Usuario usuario = new Usuario(nome, telefone, email);
+        try {
+            Usuario usuario = new Usuario(nome, telefone, email);
+            System.out.println();
+            System.out.println("Oba! Agora você faz parte do Porquinho. Cadastro realizado com sucesso!");
 
-        System.out.println();
-        System.out.println("Oba! Agora você faz parte do Porquinho. Cadastro realizado com sucesso!");
-
-        return usuario;
+            return usuario;
+        } catch (IllegalArgumentException e) {
+            System.out.println((e.getMessage()));
+            return null;
+        }
     }
 }
