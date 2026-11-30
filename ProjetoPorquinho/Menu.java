@@ -3,22 +3,21 @@ import java.util.Scanner;
 
 public class Menu {
 
-    private static final int CADASTRAR_USUARIO = 1;
-    private static final int ALIMENTAR_PORQUINHO = 2;
-    private static final int CADASTRAR_GASTO = 3;
-    private static final int LISTAR_GASTOS = 4;
-    private static final int RESUMO_FINANCEIRO = 5;
-    private static final int EXCLUIR_GASTO = 6;
-    private static final int COFRE_VALORES = 7;
-    private static final int SAIR = 8;
+    private static final int ALIMENTAR_PORQUINHO = 1;
+    private static final int CADASTRAR_GASTO = 2;
+    private static final int LISTAR_GASTOS = 3;
+    private static final int RESUMO_FINANCEIRO = 4;
+    private static final int EXCLUIR_GASTO = 5;
+    private static final int COFRE_VALORES = 6;
+    private static final int SAIR = 7;
     private static final int ERRO_LEITURA = Integer.MAX_VALUE;
 
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 
-        Porquinho porquinho = new Porquinho();
+        Usuario usuario = CadastroUsuario.cadastrarUsuario(scanner);
 
-        exibirBoasVindas();
+        exibirBoasVindas(usuario);
 
         int opcao = 0;
         while (opcao != SAIR) {
@@ -26,15 +25,15 @@ public class Menu {
 
             opcao = lerOpcao(scanner);
 
-            executarOpcao(opcao, porquinho, scanner);
+            executarOpcao(opcao, usuario, scanner);
         }
 
         scanner.close();
     }
 
-    private static void exibirBoasVindas() {
+    private static void exibirBoasVindas(Usuario usuario) {
         System.out.println("================================");
-        System.out.println(" BEM-VINDO AO PORQUINHO");
+        System.out.println(" BEM-VINDO, " + usuario.getNome());
         System.out.println("================================");
         System.out.println();
     }
@@ -72,14 +71,13 @@ public class Menu {
 
     private static void executarOpcao(
             int opcao,
-            Porquinho porquinho,
+            Usuario usuario,
             Scanner scanner) {
 
+        Porquinho porquinho = usuario.getPorquinho();
+
         switch (opcao) {
-            
-            case CADASTRAR_USUARIO -> 
-                CadastroUsuario.cadastrarUsuario(scanner);
-            
+
             case ALIMENTAR_PORQUINHO ->
                     AlimentarPorquinho.alimentarPorquinho(porquinho, scanner);
 
