@@ -4,7 +4,7 @@ public class Usuario {
     private static int proximoId = 1; // provisório
     private int id; // atributo
     private String nome;
-    private static final String codPais = "+55";
+    private static final String COD_PAIS = "+55";
     private String telefone;
     private String email;
     private LocalDateTime dataAcesso;
@@ -37,7 +37,7 @@ public class Usuario {
     }
 
     public String getTelefone() {
-        return telefone;
+        return COD_PAIS + telefone;
     }
 
     public LocalDateTime getDataAcesso() {
@@ -59,28 +59,48 @@ public class Usuario {
     }
 
     public void setTelefone(String tel) {
+        if (tel != null) {
+            tel = tel.strip();
+        }
+
         if (tel == null || tel.isEmpty()) {
             throw new IllegalArgumentException(
                     "O Porquinho não permite Usuário sem telefone."
             );
         }
-        else {
-            telefone = tel;
+
+        // Regex: aceita números (0-9), parênteses, sinal de +, hífen e espaços.
+        // {1,15} determina que a String deve ter entre 1 e 15 caracteres.
+        if (!tel.matches("[0-9()+\\- ]{1,15}")) {
+            throw new IllegalArgumentException(
+                    "Telefone inválido."
+            );
+        }
+        else{
+            telefone = tel.strip();
         }
     }
 
     public void setEmail(String em) {
+        if (em != null) {
+            em = em.strip();
+        }
+
         if (em == null || em.isEmpty()) {
             throw new IllegalArgumentException(
                     "O Porquinho não permite Usuário sem email."
             );
         }
+        else if (!em.contains("@")) { // ! -> operador lógico NOT | contains() -> verifica se existe determinado conteúdo na String
+            throw new IllegalArgumentException(
+                    "O Porquinho não permite Email sem @."
+            );
+        }
         else {
-            email = em;
+            email = em.strip();
         }
     }
 }
-
 
 
 
