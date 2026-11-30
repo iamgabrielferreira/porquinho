@@ -90,7 +90,7 @@ public class Usuario {
 
     public void setEmail(String em) {
         if (em != null) {
-            em = em.strip();
+            em = em.strip().toLowerCase();
         }
 
         if (em == null || em.isEmpty()) {
