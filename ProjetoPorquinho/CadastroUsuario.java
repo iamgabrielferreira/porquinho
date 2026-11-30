@@ -1,7 +1,7 @@
 import java.util.Scanner;
 
 public class CadastroUsuario {
-    public static Usuario cadastroUsuario(Scanner scanner) {
+    public static Usuario cadastrarUsuario(Scanner scanner) {
 
         Usuario usuario = null;
 
@@ -24,7 +24,7 @@ public class CadastroUsuario {
             try {
                 usuario = new Usuario(nome, telefone, email);
                 System.out.println();
-                
+
             } catch (IllegalArgumentException e) {
                 System.out.println(e.getMessage());
                 System.out.println("Vamos tentar de novo.");
@@ -32,7 +32,7 @@ public class CadastroUsuario {
             }
         }
         System.out.println("Oba, " + usuario.getNome() + "! Agora você faz parte do Porquinho. Cadastro realizado com sucesso!");
-        
+
         return usuario;
     }
 }
