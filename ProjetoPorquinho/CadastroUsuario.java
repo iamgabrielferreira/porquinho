@@ -32,6 +32,7 @@ public class CadastroUsuario {
             }
         }
         System.out.println("Oba, " + usuario.getNome() + "! Agora você faz parte do Porquinho. Cadastro realizado com sucesso!");
+        System.out.println();
 
         return usuario;
     }
