@@ -1,0 +1,26 @@
+import java.util.Scanner;
+
+public class CadastroUsuario {
+    public static Usuario cadastroUsuario(Scanner scanner) {
+
+        System.out.println("=== CADASTRO DE USUÁRIO ===");
+        System.out.println();
+        System.out.println("Seja bem-vindo(a) ao Porquinho!");
+        System.out.println("Antes de começar a economizar, vamos nos conhecer.");
+        System.out.println("Como podemos chamar você?: ");
+        String nome = scanner.nextLine();
+
+        System.out.println("E para mantermos contato, qual é o seu telefone? (DDD, Parênteses e hífen são aceitos): ");
+        String telefone = scanner.nextLine();
+
+        System.out.println("E qual é o seu melhor email para contato?: ");
+        String email = scanner.nextLine();
+
+        Usuario usuario = new Usuario(nome, telefone, email);
+
+        System.out.println();
+        System.out.println("Oba! Agora você faz parte do Porquinho. Cadastro realizado com sucesso!");
+
+        return usuario;
+    }
+}
