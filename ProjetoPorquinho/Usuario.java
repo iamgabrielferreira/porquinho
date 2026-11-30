@@ -9,7 +9,7 @@ public class Usuario {
     private String email;
     private final LocalDateTime dataAcesso;
     private Porquinho porquinho;
-    
+
 
     public Usuario(String nome, String telefone, String email) {
         this.id = proximoId++;
@@ -69,17 +69,18 @@ public class Usuario {
             );
         }
 
-        // Regex: aceita números (0-9), parênteses, sinal de +, hífen e espaços.
-        // {1,15} determina que a String deve ter entre 1 e 15 caracteres.
-        if (!tel.matches("[0-9()+\\- ]{1,15}")) {
+        tel = tel.replaceAll("[0-9]", "");
+
+        if (tel.isEmpty()) {
             throw new IllegalArgumentException(
-                    "Telefone inválido."
+                    "O Porquinho não permite telefone sem números."
             );
         }
-        else{
+        else {
             telefone = tel;
         }
     }
+
 
     public void setEmail(String em) {
         if (em != null) {
