@@ -69,11 +69,11 @@ public class Usuario {
             );
         }
 
-        tel = tel.replaceAll("[^0-9]", "");
+        tel = tel.replaceAll("[^0-9]", ""); // remove tudo que não é dígito
 
         if (tel.isEmpty()) {
             throw new IllegalArgumentException(
-                    "O Porquinho não permite telefone sem números."  // remove tudo que não é dígito
+                    "O Porquinho não permite telefone sem números." 
             );
         }
 
@@ -98,7 +98,7 @@ public class Usuario {
                     "O Porquinho não permite Usuário sem email."
             );
         }
-        else if (!em.matches("^[^@.]+@[^@.]+\\.com$")) { // ! -> operador lógico NOT | contains() -> verifica se existe determinado conteúdo na String
+        else if (!em.matches("^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$")) { // ! -> operador lógico NOT
             throw new IllegalArgumentException(
                     "O Porquinho não permite Email sem @."
             );
