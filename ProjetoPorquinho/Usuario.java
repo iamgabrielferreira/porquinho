@@ -12,10 +12,10 @@ public class Usuario {
 
 
     public Usuario(String nome, String telefone, String email) {
-        this.id = proximoId++;
         setNome(nome);
         setTelefone(telefone);
         setEmail(email);
+        this.id = proximoId++;
         this.dataAcesso = LocalDateTime.now();
         this.porquinho = new Porquinho();
     }
@@ -73,7 +73,7 @@ public class Usuario {
 
         if (tel.isEmpty()) {
             throw new IllegalArgumentException(
-                    "O Porquinho não permite telefone sem números." 
+                    "O Porquinho não permite telefone sem números."
             );
         }
 
