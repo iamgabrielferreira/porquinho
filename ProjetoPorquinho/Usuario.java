@@ -1,3 +1,63 @@
+import java.time.LocalDateTime;
+
+public class Usuario {
+    private static int proximoId = 1; // provisório
+    private final int id; // atributo
+    private String nome;
+    private static final String COD_PAIS = "+55";
+    private String telefone;
+    private String email;
+    private final LocalDateTime dataAcesso;
+    private Porquinho porquinho;
+
+
+    public Usuario(String nome, String telefone, String email) {
+        this.id = proximoId++;
+        setNome(nome);
+        setTelefone(telefone);
+        setEmail(email);
+        this.dataAcesso = LocalDateTime.now();
+        this.porquinho = new Porquinho();
+    }
+
+    public Porquinho getPorquinho() {
+        return porquinho;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public String getNome() {
+        return nome;
+    }
+
+    public String getTelefone() {
+        return COD_PAIS + telefone;
+    }
+
+    public LocalDateTime getDataAcesso() {
+        return dataAcesso;
+    }
+
+    public void setNome(String n) {
+        if (n != null) {
+            n = n.strip();
+        }
+        if (n == null || n.isEmpty()) {
+            throw new IllegalArgumentException(
+                    "O Porquinho não permite Usuário sem nome."
+            );
+        }
+        else {
+            nome = n;
+        }
+    }
+
     public void setTelefone(String tel) {
         if (tel != null) {
             tel = tel.strip();
@@ -9,7 +69,7 @@
             );
         }
 
-        tel = tel.replaceAll("[0-9]", "");
+        tel = tel.replaceAll("[^0-9]", "");
 
         if (tel.isEmpty()) {
             throw new IllegalArgumentException(
@@ -26,3 +86,30 @@
             telefone = tel;
         }
     }
+
+
+    public void setEmail(String em) {
+        if (em != null) {
+            em = em.strip();
+        }
+
+        if (em == null || em.isEmpty()) {
+            throw new IllegalArgumentException(
+                    "O Porquinho não permite Usuário sem email."
+            );
+        }
+        else if (!em.contains("@")) { // ! -> operador lógico NOT | contains() -> verifica se existe determinado conteúdo na String
+            throw new IllegalArgumentException(
+                    "O Porquinho não permite Email sem @."
+            );
+        }
+        else {
+            email = em;
+        }
+    }
+}
+
+
+
+//static final: um único valor compartilhado por todos os usuários e que não pode mudar.
+//final: cada usuário pode ter seu próprio valor, mas esse valor não pode mudar depois de definido.
