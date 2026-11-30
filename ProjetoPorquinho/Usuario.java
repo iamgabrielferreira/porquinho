@@ -9,11 +9,7 @@ public class Usuario {
     private String email;
     private final LocalDateTime dataAcesso;
     private Porquinho porquinho;
-
-
-    public Porquinho getPorquinho() {
-        return porquinho;
-    }
+    
 
     public Usuario(String nome, String telefone, String email) {
         this.id = proximoId++;
@@ -22,6 +18,10 @@ public class Usuario {
         setEmail(email);
         this.dataAcesso = LocalDateTime.now();
         this.porquinho = new Porquinho();
+    }
+
+    public Porquinho getPorquinho() {
+        return porquinho;
     }
 
     public int getId() {
