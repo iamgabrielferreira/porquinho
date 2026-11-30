@@ -32,3 +32,6 @@ public class CadastroUsuario {
         return usuario;
     }
 }
+
+// TODO: Implementar validações individuais para cada entrada (nome, telefone e email),
+// permitindo corrigir apenas o campo inválido sem reiniciar todo o cadastro.
