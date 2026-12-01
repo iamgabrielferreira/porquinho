@@ -3,10 +3,8 @@ import java.time.LocalDateTime;
 public class Usuario {
     private static int proximoId = 1; // provisório
     private final int id; // atributo
-    private String nome;
+    private String nome, telefone, email;
     private static final String COD_PAIS = "+55";
-    private String telefone;
-    private String email;
     private final LocalDateTime dataAcesso;
     private final Porquinho porquinho;
 
