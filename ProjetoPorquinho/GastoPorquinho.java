@@ -1,20 +1,11 @@
-import java.time.LocalDateTime;
-
-public class GastoPorquinho {
+public class GastoPorquinho extends Movimentacao {
     private String descricao;
-    private double valor;
     private Categoria categoria;
-    private LocalDateTime data;
-
-    public LocalDateTime getData() {
-        return data;
-    }
 
     public GastoPorquinho(String descricao, double valor, Categoria categoria) {
+        super(valor);
         setDescricao(descricao);
-        setValor(valor);
         setCategoria(categoria);
-        this.data = LocalDateTime.now();
     }
 
     public String getDescricao() {
@@ -34,21 +25,6 @@ public class GastoPorquinho {
         }
         else {
             descricao = d;
-        }
-    }
-
-    public double getValor() {
-        return valor;
-    }
-
-    public void setValor(double v) {
-        if (v <= 0) {
-            throw new IllegalArgumentException(
-                    "O Porquinho não registra gastos de R$ 0,00 ou valores negativos."
-            );
-        }
-        else {
-                valor = v;
         }
     }
 
