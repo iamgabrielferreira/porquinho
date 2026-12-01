@@ -16,7 +16,7 @@ public abstract class Movimentacao {
     public void setValor(double v) {
         if (v <= 0) {
             throw new IllegalArgumentException(
-                    "O Porquinho não registra depositos de R$ 0,00 ou valores negativos."
+                    "O Porquinho não registra movimentações com valores de R$ 0,00 ou negativos."
             );
         }
         else {
