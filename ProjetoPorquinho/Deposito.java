@@ -1,5 +1,3 @@
-import java.time.LocalDateTime;
-
 public class Deposito extends Movimentacao {
 
     public Deposito(double valor) {
