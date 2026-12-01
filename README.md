@@ -164,4 +164,4 @@ Feedbacks e sugestões são sempre bem-vindos! 💗
 
 ## 📬 Contato
 
-Acompanhe a evolução também no [LinkedIn](COLOQUE_AQUI_O_LINK_DO_SEU_LINKEDIN) — vou postar as atualizações conforme o projeto avançar.
+Acompanhe a evolução também no [LinkedIn](https://www.linkedin.com/in/gabrielferreiradias-ti/) — vou postar as atualizações conforme o projeto avançar.
