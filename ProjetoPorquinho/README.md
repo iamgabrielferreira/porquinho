@@ -9,9 +9,11 @@ Por aqui você vai encontrar:
 ### 🧱 Os dados (classes do Porquinho)
 
 ```
+📄 Usuario.java        -> quem usa o programa: nome, telefone, e-mail (validados) e o seu Porquinho
 📄 Porquinho.java      -> guarda as listas de gastos e depósitos e calcula totais e saldo
-📄 GastoPorquinho.java -> um gasto: descrição, valor, categoria e data (com validação nos setters)
-📄 Deposito.java       -> um depósito: valor e data
+📄 Movimentacao.java   -> classe mãe (abstrata): valor e data, com validação do valor
+📄 Deposito.java       -> filha de Movimentacao: um depósito
+📄 GastoPorquinho.java -> filha de Movimentacao: acrescenta descrição e categoria
 📄 Categoria.java      -> enum com a lista fixa de categorias de gasto
 ```
 
@@ -19,6 +21,7 @@ Por aqui você vai encontrar:
 
 ```
 📄 Menu.java                -> o cérebro do sistema (menu principal)
+📄 CadastroUsuario.java     -> primeira tela: pede nome, telefone e e-mail até o cadastro ficar válido
 📄 AlimentarPorquinho.java  -> onde você guarda dinheiro no porquinho
 📄 CofreDeValores.java      -> lista os depósitos, com data, e o total guardado
 📄 CadastroGastos.java      -> onde os gastos são cadastrados (com categoria)
@@ -34,5 +37,16 @@ Por aqui você vai encontrar:
 📄 LeituraDadosUsuario.java  -> leitura e validação do que o usuário digita
 📄 FormatadorData.java       -> formata datas no padrão dd/MM/yyyy HH:mm
 ```
+
+### 🔗 Como as classes se conversam
+
+```
+Usuario ──tem um──▶ Porquinho ──guarda──▶ Deposito
+                                          GastoPorquinho ──usa──▶ Categoria
+                                               │
+                    Deposito e GastoPorquinho herdam de Movimentacao
+```
+
+O `Menu` cadastra o usuário uma vez, na entrada, e passa o `Porquinho` dele para as telas.
 
 Sinta-se em casa, mas cuidado pra não deixar o porquinho no vermelho. 🐽
