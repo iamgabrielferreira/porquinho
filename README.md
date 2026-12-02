@@ -61,7 +61,7 @@ v1.0  Spring Boot + API REST     → projeto vira um backend completo
 - [x] `FormatadorData` para formatar datas em um só lugar
 - [x] Classe `Usuario` (um usuário **tem um** Porquinho) e tela `CadastroUsuario`
 - [x] Herança: `Movimentacao` (classe abstrata) como mãe de `Deposito` e `GastoPorquinho`
-- [ ] Método abstrato `getImpacto()` implementado nas filhas com `@Override`
+- [x] Método abstrato `getImpacto()` implementado nas filhas com `@Override`
 - [ ] Extrato com polimorfismo (`List<Movimentacao>`)
 
 ### Como as classes se relacionam
