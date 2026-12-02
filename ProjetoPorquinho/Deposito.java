@@ -4,4 +4,10 @@ public class Deposito extends Movimentacao {
         super(valor);
         // chama construtor da classe mãe
     }
+
+    @Override
+    public double getImpacto() {
+        return getValor();
+    }
+    // Retorna o valor positivo para getImpacto, pois depósitos aumentam o saldo.
 }
