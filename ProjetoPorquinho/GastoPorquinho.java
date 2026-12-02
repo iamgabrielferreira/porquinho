@@ -42,5 +42,11 @@ public class GastoPorquinho extends Movimentacao {
             categoria = cat;
         }
     }
+
+    @Override
+    public double getImpacto() {
+        return -getValor();
+    }
+    // Retorna o valor negativo para getImpacto, pois gastos diminuem o saldo.
 }
 
