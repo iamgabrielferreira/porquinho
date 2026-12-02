@@ -1,4 +1,5 @@
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 
 public class Porquinho {
@@ -54,25 +55,35 @@ public class Porquinho {
         movimentacoes.add(gasto);
     }
 
-    public Movimentacao excluirGasto(int indice) {
+    public GastoPorquinho excluirGasto(int indice) {
 
         if (indice < 0 || indice >= movimentacoes.size()) {
             throw new IllegalArgumentException(
-                    "Posição inválida. Digite a posição do gasto que deseja excluir."
+                    "Posição inválida. Digite uma posição existente."
             );
         }
-        else {
-            return movimentacoes.remove(indice);
+
+        Movimentacao movimentacao = movimentacoes.get(indice);
+        // pega uma movimentação específica da lista usando o índice informado.
+
+        if (!(movimentacao instanceof GastoPorquinho)) {
+            throw new IllegalArgumentException(
+                    "A movimentação selecionada não é um gasto."
+            );
         }
+        return (GastoPorquinho) movimentacoes.remove(indice);
     }
 
-    public List<Movimentacao> getGastos() {
+    public List<Movimentacao> getMovimentacoes() {
+        movimentacoes.sort(
+                Comparator.comparing(Movimentacao::getData).reversed()
+        );
         return List.copyOf(movimentacoes);
         // Retorna uma cópia imutável da lista, impedindo alterações diretas na coleção original. Seria uma cópia da lista original.
     }
-
-    public List<Movimentacao> getDepositos() {
-        return List.copyOf(movimentacoes);
-    }
 }
+
+// sort(): ordena a lista.
+// Comparator.comparing(): define o critério de ordenação.
+// reversed(): inverte a ordem, exibindo as movimentações mais recentes primeiro.
 
