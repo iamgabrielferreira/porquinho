@@ -50,6 +50,17 @@ public class Porquinho {
         }
     }
 
+    public List<GastoPorquinho> getGastos() {
+        ArrayList<GastoPorquinho> gastos = new ArrayList<>();
+
+        for (Movimentacao gasto : movimentacoes) {
+            if (gasto instanceof GastoPorquinho) {
+                gastos.add((GastoPorquinho) gasto);
+            }
+        }
+        return List.copyOf(gastos);
+    }
+
     public void cadastrarGasto(String desc, double valor, Categoria cat) {
         GastoPorquinho gasto = new GastoPorquinho(desc, valor, cat);
         movimentacoes.add(gasto);
@@ -75,9 +86,12 @@ public class Porquinho {
     }
 
     public List<Movimentacao> getMovimentacoes() {
-        movimentacoes.sort(
+        List<Movimentacao> copia = new ArrayList<>(movimentacoes);
+
+        copia.sort(
                 Comparator.comparing(Movimentacao::getData).reversed()
         );
+
         return List.copyOf(movimentacoes);
         // Retorna uma cópia imutável da lista, impedindo alterações diretas na coleção original. Seria uma cópia da lista original.
     }
