@@ -81,21 +81,20 @@ public class Porquinho {
 
     public GastoPorquinho excluirGasto(int indice) {
 
-        if (indice < 0 || indice >= movimentacoes.size()) {
+        List<GastoPorquinho> gastos = getGastos();
+
+        if (indice < 0 || indice >= gastos.size()) {
             throw new IllegalArgumentException(
                     "Posição inválida. Digite uma posição existente."
             );
         }
 
-        Movimentacao movimentacao = movimentacoes.get(indice);
-        // pega uma movimentação específica da lista usando o índice informado.
+        GastoPorquinho gasto = gastos.get(indice);
+        // Recupera o gasto selecionado pelo usuário na lista de gastos.
 
-        if (!(movimentacao instanceof GastoPorquinho)) {
-            throw new IllegalArgumentException(
-                    "A movimentação selecionada não é um gasto."
-            );
-        }
-        return (GastoPorquinho) movimentacoes.remove(indice);
+        movimentacoes.remove(gasto);
+
+        return gasto;
     }
 
     public List<Movimentacao> getMovimentacoes() {
