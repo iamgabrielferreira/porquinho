@@ -52,6 +52,7 @@ public class Porquinho {
 
     public List<GastoPorquinho> getGastos() {
         ArrayList<GastoPorquinho> gastos = new ArrayList<>();
+        // cria uma cópia da lista original
 
         for (Movimentacao gasto : movimentacoes) {
             if (gasto instanceof GastoPorquinho) {
@@ -59,6 +60,18 @@ public class Porquinho {
             }
         }
         return List.copyOf(gastos);
+    }
+
+    public List<Deposito> getDepositos() {
+        ArrayList<Deposito> depositos = new ArrayList<>();
+        // cria uma cópia da lista original
+
+        for (Movimentacao deposito : movimentacoes) {
+            if (deposito instanceof Deposito) {
+                depositos.add((Deposito) deposito);
+            }
+        }
+        return List.copyOf(depositos);
     }
 
     public void cadastrarGasto(String desc, double valor, Categoria cat) {
