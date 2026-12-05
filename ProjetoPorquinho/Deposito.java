@@ -8,6 +8,13 @@ public class Deposito extends Movimentacao {
     @Override
     public double getImpacto() {
         return getValor();
+        // Retorna o valor positivo para getImpacto, pois depósitos aumentam o saldo.
+
     }
-    // Retorna o valor positivo para getImpacto, pois depósitos aumentam o saldo.
+
+    @Override
+    public String getDescricao() {
+        return "Déposito";
+    }
 }
+
