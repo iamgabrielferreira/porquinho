@@ -17,7 +17,7 @@ public class Deposito extends Movimentacao {
 
     @Override
     public String getDescricao() {
-        return "Depósito";
+        return "Depósito | " + categoria.getNome();
     }
 
     public CategoriaDeposito getCategoria() {
