@@ -6,7 +6,8 @@ public enum Categoria {
     LAZER_E_ESTILO_DE_VIDA("Lazer e Estilo de Vida"),
     EDUCACAO("Educação"),
     DIVIDAS("Dívidas"),
-    INVESTIMENTO("Investimento");
+    INVESTIMENTO("Investimento"),
+    OUTROS("Outros");
 
     private final String nome;
 

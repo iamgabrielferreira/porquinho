@@ -8,6 +8,7 @@ public class GastoPorquinho extends Movimentacao {
         setCategoria(categoria);
     }
 
+    @Override
     public String getDescricao() {
         return descricao;
     }
@@ -42,5 +43,11 @@ public class GastoPorquinho extends Movimentacao {
             categoria = cat;
         }
     }
+
+    @Override
+    public double getImpacto() {
+        return -getValor();
+    }
+    // Retorna o valor negativo para getImpacto, pois gastos diminuem o saldo.
 }
 
