@@ -13,7 +13,8 @@ public abstract class Movimentacao {
         return valor;
     }
 
-    public void setValor(double v) {
+    private final void setValor(double v) {
+        // final impede que classes filhas sobrescrevam este metodo.
         if (v <= 0) {
             throw new IllegalArgumentException(
                     "O Porquinho não registra movimentações com valores de R$ 0,00 ou negativos."
@@ -23,6 +24,12 @@ public abstract class Movimentacao {
             valor = v;
         }
     }
+
+    public abstract double getImpacto();
+    // Retorna o impacto da movimentação no saldo: positivo para depósitos e negativo para gastos.
+
+    public abstract String getDescricao();
+    // Retorna descrições.
 
     public LocalDateTime getData() {
         return data;
