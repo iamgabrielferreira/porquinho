@@ -104,7 +104,7 @@ public class Porquinho {
                 Comparator.comparing(Movimentacao::getData).reversed()
         );
 
-        return List.copyOf(movimentacoes);
+        return List.copyOf(copia);
         // Retorna uma cópia imutável da lista, impedindo alterações diretas na coleção original. Seria uma cópia da lista original.
     }
 }
