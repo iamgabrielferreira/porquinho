@@ -4,16 +4,18 @@ public class Extrato {
     public static void exibir(Porquinho porquinho) {
         List<Movimentacao> movimentacoes = porquinho.getMovimentacoes();
 
+        System.out.println("========================================");
+        System.out.println("               PORQUINHO");
+        System.out.println("          EXTRATO FINANCEIRO");
+        System.out.println("========================================");
+
         int numero = 1;
 
-        System.out.println("=== EXTRATO ===");
-        System.out.println("= PORQUINHO =");
-        System.out.println();
-
         if (movimentacoes.isEmpty()) {
-            System.out.println("Não há movimentações cadastradas.");
             System.out.println();
-
+            System.out.println("   Nenhuma movimentação encontrada.");
+            System.out.println("========================================");
+            System.out.println();
             return;
         }
 
