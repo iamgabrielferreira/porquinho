@@ -1,7 +1,10 @@
 public class Deposito extends Movimentacao {
 
-    public Deposito(double valor) {
+    private final CategoriaDeposito categoria;
+
+    public Deposito(double valor, CategoriaDeposito categoria) {
         super(valor);
+        this.categoria = categoria;
         // chama construtor da classe mãe
     }
 
@@ -14,7 +17,10 @@ public class Deposito extends Movimentacao {
 
     @Override
     public String getDescricao() {
-        return "Déposito";
+        return "Depósito";
+    }
+
+    public CategoriaDeposito getCategoria() {
+        return categoria;
     }
 }
-
