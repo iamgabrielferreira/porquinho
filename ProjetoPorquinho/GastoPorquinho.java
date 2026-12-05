@@ -8,6 +8,7 @@ public class GastoPorquinho extends Movimentacao {
         setCategoria(categoria);
     }
 
+    @Override
     public String getDescricao() {
         return descricao;
     }
