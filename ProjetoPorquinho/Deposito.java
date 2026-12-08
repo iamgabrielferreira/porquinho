@@ -1,15 +1,17 @@
+import java.math.BigDecimal;
+
 public class Deposito extends Movimentacao {
 
     private final CategoriaDeposito categoria;
 
-    public Deposito(double valor, CategoriaDeposito categoria) {
+    public Deposito(BigDecimal valor, CategoriaDeposito categoria) {
         super(valor);
         this.categoria = categoria;
         // chama construtor da classe mãe
     }
 
     @Override
-    public double getImpacto() {
+    public BigDecimal getImpacto() {
         return getValor();
         // Retorna o valor positivo para getImpacto, pois depósitos aumentam o saldo.
 
