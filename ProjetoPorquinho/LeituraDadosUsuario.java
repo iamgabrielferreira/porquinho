@@ -12,7 +12,7 @@ public class LeituraDadosUsuario {
         while (valor.compareTo(BigDecimal.ZERO) <= 0) {
             try {
                 System.out.print(textoPergunta);
-                valor = new BigDecimal(scanner.nextLine().trim());
+                valor = new BigDecimal(scanner.nextLine().trim().replace(",","."));
                 System.out.println();
 
                 if (valor.compareTo(BigDecimal.ZERO) <= 0) {
