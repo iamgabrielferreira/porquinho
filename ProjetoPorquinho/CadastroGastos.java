@@ -1,5 +1,4 @@
 import java.math.BigDecimal;
-import java.math.RoundingMode;
 import java.util.InputMismatchException;
 import java.util.Scanner;
 
@@ -55,7 +54,7 @@ public class CadastroGastos {
 
         System.out.println("GASTO CADASTRADO COM SUCESSO!");
         System.out.println("DESCRIÇÃO: " + desc);
-        System.out.printf("VALOR GASTO: R$%s%n", valor.setScale(2, RoundingMode.HALF_UP).toPlainString());
+        System.out.printf("VALOR GASTO: %s%n", FormatadorMoeda.formatar(valor));
         System.out.println("CATEGORIA: " + categoria.getNome());
         System.out.println("Seu Porquinho já está de olho nesse gasto!");
         System.out.println();

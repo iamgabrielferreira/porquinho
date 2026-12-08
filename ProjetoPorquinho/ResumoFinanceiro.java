@@ -1,5 +1,4 @@
 import java.math.BigDecimal;
-import java.math.RoundingMode;
 
 public class ResumoFinanceiro {
     public static void resumoFinanceiro(Porquinho porquinho) {
@@ -20,13 +19,13 @@ public class ResumoFinanceiro {
         if (sobraValor.compareTo(BigDecimal.ZERO) < 0) {
 
             System.out.println("ATENÇÃO! O seu Porquinho está no vermelho! \nO valor dos gastos ultrapassou o saldo disponível.");
-            System.out.printf("É necessário repor R$%s para ficar em dia.%n", sobraValor.abs().setScale(2, RoundingMode.HALF_UP).toPlainString());
+            System.out.printf("É necessário repor %s para ficar em dia.%n", FormatadorMoeda.formatar(sobraValor));
             System.out.println();
         }
 
-        System.out.printf("TOTAL GUARDADO: R$%s%n", valorGuardado.setScale(2, RoundingMode.HALF_UP).toPlainString());
-        System.out.printf("GASTO TOTAL: R$%s%n", somaGastos.setScale(2, RoundingMode.HALF_UP).toPlainString());
-        System.out.printf("VALOR RESTANTE: R$ %s%n", sobraValor.setScale(2, RoundingMode.HALF_UP).toPlainString());
+        System.out.printf("TOTAL GUARDADO: %s%n", FormatadorMoeda.formatar(valorGuardado));
+        System.out.printf("GASTO TOTAL: %s%n", FormatadorMoeda.formatar(somaGastos));
+        System.out.printf("VALOR RESTANTE:  %s%n", FormatadorMoeda.formatar(sobraValor));
         System.out.println();
     }
 }
