@@ -14,22 +14,23 @@ public abstract class Movimentacao {
     }
 
     private final void setValor(double v) {
-        // final impede que classes filhas sobrescrevam este metodo.
+        if (Double.isNaN(v) || Double.isInfinite(v)) {
+            throw new IllegalArgumentException(
+                    "O Porquinho não aceita valores inválidos. Informe um valor positivo e finito."
+            );
+        }
         if (v <= 0) {
             throw new IllegalArgumentException(
                     "O Porquinho não registra movimentações com valores de R$ 0,00 ou negativos."
             );
-        }
-        else {
+        } else {
             valor = v;
         }
     }
 
     public abstract double getImpacto();
-    // Retorna o impacto da movimentação no saldo: positivo para depósitos e negativo para gastos.
 
     public abstract String getDescricao();
-    // Retorna descrições.
 
     public LocalDateTime getData() {
         return data;
