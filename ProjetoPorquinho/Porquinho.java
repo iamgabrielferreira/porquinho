@@ -1,3 +1,4 @@
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -8,33 +9,31 @@ public class Porquinho {
     public Porquinho () {
     }
 
-    public double getTotalGasto() {
-        double soma = 0;
+    public BigDecimal getTotalGasto() {
+        BigDecimal soma = BigDecimal.ZERO;
         for (Movimentacao gasto : movimentacoes) {
             if (gasto instanceof GastoPorquinho) {
-                // instanceof: verifica se o objeto pertence a determinada classe.
-                soma += gasto.getValor();
+                soma = soma.add(gasto.getValor());
             }
         }
         return soma;
     }
 
-    public double getTotalGuardado() {
-        double soma = 0;
+    public BigDecimal getTotalGuardado() {
+        BigDecimal soma = BigDecimal.ZERO;
         for (Movimentacao deposito : movimentacoes) {
             if (deposito instanceof Deposito) {
-                // instanceof: verifica se o objeto pertence a determinada classe.
-                soma += deposito.getValor();
+                soma = soma.add(deposito.getValor());
             }
         }
         return soma;
     }
 
-    public double getSaldo() {
-        double saldo = 0;
+    public BigDecimal getSaldo() {
+        BigDecimal saldo = BigDecimal.ZERO;
 
         for (Movimentacao movimentacao : movimentacoes) {
-            saldo += movimentacao.getImpacto();
+            saldo = saldo.add(movimentacao.getImpacto());
         }
         return saldo;
     }
@@ -52,7 +51,6 @@ public class Porquinho {
 
     public List<GastoPorquinho> getGastos() {
         ArrayList<GastoPorquinho> gastos = new ArrayList<>();
-        // cria uma cópia da lista original
 
         for (Movimentacao gasto : movimentacoes) {
             if (gasto instanceof GastoPorquinho) {
@@ -64,7 +62,6 @@ public class Porquinho {
 
     public List<Deposito> getDepositos() {
         ArrayList<Deposito> depositos = new ArrayList<>();
-        // cria uma cópia da lista original
 
         for (Movimentacao deposito : movimentacoes) {
             if (deposito instanceof Deposito) {
@@ -74,7 +71,7 @@ public class Porquinho {
         return List.copyOf(depositos);
     }
 
-    public void cadastrarGasto(String desc, double valor, Categoria cat) {
+    public void cadastrarGasto(String desc, BigDecimal valor, Categoria cat) {
         GastoPorquinho gasto = new GastoPorquinho(desc, valor, cat);
         movimentacoes.add(gasto);
     }
@@ -90,7 +87,6 @@ public class Porquinho {
         }
 
         GastoPorquinho gasto = gastos.get(indice);
-        // Recupera o gasto selecionado pelo usuário na lista de gastos.
 
         movimentacoes.remove(gasto);
 
@@ -105,10 +101,5 @@ public class Porquinho {
         );
 
         return List.copyOf(copia);
-        // Retorna uma cópia imutável da lista, impedindo alterações diretas na coleção original. Seria uma cópia da lista original.
     }
 }
-
-// sort(): ordena a lista.
-// Comparator.comparing(): define o critério de ordenação.
-// reversed(): inverte a ordem, exibindo as movimentações mais recentes primeiro.

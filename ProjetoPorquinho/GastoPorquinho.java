@@ -1,8 +1,10 @@
+import java.math.BigDecimal;
+
 public class GastoPorquinho extends Movimentacao {
     private String descricao;
     private Categoria categoria;
 
-    public GastoPorquinho(String descricao, double valor, Categoria categoria) {
+    public GastoPorquinho(String descricao, BigDecimal valor, Categoria categoria) {
         super(valor);
         setDescricao(descricao);
         setCategoria(categoria);
@@ -21,7 +23,6 @@ public class GastoPorquinho extends Movimentacao {
         if (d == null || d.isEmpty()) {
             throw new IllegalArgumentException(
                 "Seu Porquinho precisa saber onde o dinheiro foi gasto."
-                 // IllegalArgumentException: exceção do Java lançada quando um metodo ou construtor recebe um argumento inválido
             );
         }
         else {
@@ -45,9 +46,7 @@ public class GastoPorquinho extends Movimentacao {
     }
 
     @Override
-    public double getImpacto() {
-        return -getValor();
+    public BigDecimal getImpacto() {
+        return getValor().negate();
     }
-    // Retorna o valor negativo para getImpacto, pois gastos diminuem o saldo.
 }
-

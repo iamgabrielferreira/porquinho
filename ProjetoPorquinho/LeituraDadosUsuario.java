@@ -1,32 +1,40 @@
-import java.util.InputMismatchException;
+import java.math.BigDecimal;
 import java.util.Scanner;
 
 public class LeituraDadosUsuario {
-    public static double lerValorPositivo(Scanner scanner,
+    public static BigDecimal lerValorPositivo(Scanner scanner,
                                           String textoPergunta,
                                           String avisoValorMenorOuIgualZero,
                                           String avisoEntradaInvalida) {
 
-        double valor = 0;
+        BigDecimal valor = BigDecimal.ZERO;
 
-        while (valor <= 0) {
+        while (valor.compareTo(BigDecimal.ZERO) <= 0) {
             try {
                 System.out.print(textoPergunta);
-                valor = scanner.nextDouble();
+                valor = new BigDecimal(scanner.nextLine().trim().replace(",","."));
                 System.out.println();
-                scanner.nextLine();
 
-                if (valor <= 0) {
+                if (valor.scale() > 2) {
+                    System.out.println("Digite um valor com no máximo duas casas decimais.");
+                    System.out.println();
+                    continue;
+                }
+
+                System.out.println();
+
+                if (valor.compareTo(BigDecimal.ZERO) <= 0) {
                     System.out.println(avisoValorMenorOuIgualZero);
                     System.out.println();
                 }
 
-            } catch (InputMismatchException e) {
+            } catch (IllegalArgumentException e) {
                 System.out.println(avisoEntradaInvalida);
-                scanner.nextLine();
                 System.out.println();
             }
         }
         return valor;
     }
 }
+
+

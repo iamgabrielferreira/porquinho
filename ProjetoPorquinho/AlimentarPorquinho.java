@@ -1,3 +1,5 @@
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.InputMismatchException;
 import java.util.Scanner;
 
@@ -11,7 +13,7 @@ public class AlimentarPorquinho {
         System.out.println("=== ALIMENTAR PORQUINHO ===");
         System.out.println();
 
-        double valorAlimentado = LeituraDadosUsuario.lerValorPositivo(scanner,
+        BigDecimal valorAlimentado = LeituraDadosUsuario.lerValorPositivo(scanner,
                 EMOJI_PORQUINHO + " Hora de alimentar o Porquinho! Quanto você quer guardar? R$",
                 "O Porquinho está com fome! Coloque um valor maior que zero.",
                 "Ih! O Porquinho não come letras! Digite apenas números.");
@@ -50,7 +52,7 @@ public class AlimentarPorquinho {
 
         System.out.println("SEU PORQUINHO FOI ALIMENTADO!");
         System.out.println("Descrição: " + categoria.getNome());
-        System.out.printf("VALOR GUARDADO: R$%.2f%n", valorAlimentado);
+        System.out.printf("VALOR GUARDADO: R$%s%n", valorAlimentado.setScale(2, RoundingMode.HALF_UP).toPlainString());
         System.out.println();
     }
 }
