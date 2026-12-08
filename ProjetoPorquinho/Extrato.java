@@ -1,5 +1,4 @@
 import java.math.BigDecimal;
-import java.math.RoundingMode;
 import java.util.List;
 
 public class Extrato {
@@ -24,11 +23,9 @@ public class Extrato {
         for (Movimentacao movimentacao : movimentacoes) {
             System.out.printf("%n%02d - %s%n", numero, movimentacao.getDescricao());
 
-            System.out.printf("     Valor: %s R$ %s%n",
+            System.out.printf("     Valor: %s %s%n",
                     movimentacao.getImpacto().compareTo(BigDecimal.ZERO) >= 0 ? "+" : "-",
-                    movimentacao.getImpacto().abs()
-                            .setScale(2, RoundingMode.HALF_UP)
-                            .toPlainString());
+                    FormatadorMoeda.formatar(movimentacao.getImpacto().abs()));
 
             System.out.println("     Data: " +
                     FormatadorData.formatar(movimentacao.getData()));
