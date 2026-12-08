@@ -1,3 +1,5 @@
+import java.math.BigDecimal;
+
 public class CofreDeValores {
     public static void cofrinho(Porquinho porquinho) {
 
@@ -14,7 +16,7 @@ public class CofreDeValores {
         }
 
         for (Deposito deposito : porquinho.getDepositos()) {
-            
+
             System.out.printf("%d- %s | R$%.2f | DATA: %s%n",
                     numero,
                     deposito.getCategoria(),
@@ -28,10 +30,9 @@ public class CofreDeValores {
             numero++;
         }
 
-        double cofreFechado = porquinho.getTotalGuardado();
+        BigDecimal cofreFechado = porquinho.getTotalGuardado();
 
         System.out.printf("TOTAL NO PORQUINHO: R$%.2f%n", cofreFechado);
         System.out.println();
     }
 }
-
