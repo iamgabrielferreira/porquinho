@@ -1,3 +1,4 @@
+import java.math.BigDecimal;
 import java.util.InputMismatchException;
 import java.util.Scanner;
 
@@ -17,7 +18,7 @@ public class CadastroGastos {
             System.out.print("Informe novamente a descrição do gasto: ");
             desc = scanner.nextLine().strip();
         }
-        double valor = LeituraDadosUsuario.lerValorPositivo(scanner,
+        BigDecimal valor = LeituraDadosUsuario.lerValorPositivo(scanner,
                 "Quanto o Porquinho desembolsou? R$",
                 "O Porquinho não registra gastos de R$ 0,00 ou valores negativos.",
                 "O Porquinho só entende números. Digite um valor válido.");
@@ -60,3 +61,4 @@ public class CadastroGastos {
         System.out.println();
     }
 }
+
