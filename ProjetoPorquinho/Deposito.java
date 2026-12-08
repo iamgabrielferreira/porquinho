@@ -7,13 +7,11 @@ public class Deposito extends Movimentacao {
     public Deposito(BigDecimal valor, CategoriaDeposito categoria) {
         super(valor);
         this.categoria = categoria;
-        // chama construtor da classe mãe
     }
 
     @Override
     public BigDecimal getImpacto() {
         return getValor();
-        // Retorna o valor positivo para getImpacto, pois depósitos aumentam o saldo.
 
     }
 
