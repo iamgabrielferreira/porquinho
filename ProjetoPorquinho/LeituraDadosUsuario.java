@@ -1,44 +1,32 @@
-import java.util.InputMismatchException;
+import java.math.BigDecimal;
 import java.util.Scanner;
 
 public class LeituraDadosUsuario {
-    public static double lerValorPositivo(Scanner scanner,
+    public static BigDecimal lerValorPositivo(Scanner scanner,
                                           String textoPergunta,
                                           String avisoValorMenorOuIgualZero,
                                           String avisoEntradaInvalida) {
 
-        double valor = 0;
+        BigDecimal valor = BigDecimal.ZERO;
 
-        while (valor <= 0 || Double.isNaN(valor) || Double.isInfinite(valor)) {
+        while (valor.compareTo(BigDecimal.ZERO) <= 0) {
             try {
                 System.out.print(textoPergunta);
-                valor = scanner.nextDouble();
+                valor = new BigDecimal(scanner.nextLine().trim());
                 System.out.println();
-                scanner.nextLine();
 
-                if (Double.isNaN(valor) || Double.isInfinite(valor)) {
-                    throw new IllegalArgumentException(
-                           "O Porquinho não aceita valores inválidos. Informe um valor positivo e finito."
-                    );
-                }
-                if (valor <= 0) {
+                if (valor.compareTo(BigDecimal.ZERO) <= 0) {
                     System.out.println(avisoValorMenorOuIgualZero);
                     System.out.println();
                 }
 
-            } catch (InputMismatchException | IllegalArgumentException e) {
-                if (e instanceof InputMismatchException) {
-                    System.out.println(avisoEntradaInvalida);
-                    scanner.nextLine();
-                }
-                else if (e instanceof IllegalArgumentException) {
-                    System.out.println(e.getMessage());
-                    scanner.nextLine();
-                }
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
                 System.out.println();
             }
         }
         return valor;
     }
 }
+
 
