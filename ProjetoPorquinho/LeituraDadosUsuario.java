@@ -21,12 +21,11 @@ public class LeituraDadosUsuario {
                 }
 
             } catch (IllegalArgumentException e) {
-                System.out.println(e.getMessage());
+                System.out.println(avisoEntradaInvalida);
                 System.out.println();
             }
         }
         return valor;
     }
 }
-
 
