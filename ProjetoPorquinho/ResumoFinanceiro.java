@@ -1,3 +1,6 @@
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+
 public class ResumoFinanceiro {
     public static void resumoFinanceiro(Porquinho porquinho) {
 
@@ -10,20 +13,20 @@ public class ResumoFinanceiro {
             return;
         }
 
-        double somaGastos = porquinho.getTotalGasto();
-        double valorGuardado = porquinho.getTotalGuardado();
-        double sobraValor =  porquinho.getSaldo();
+        BigDecimal somaGastos = porquinho.getTotalGasto();
+        BigDecimal valorGuardado = porquinho.getTotalGuardado();
+        BigDecimal sobraValor =  porquinho.getSaldo();
 
-        if (sobraValor < 0) {
+        if (sobraValor.compareTo(BigDecimal.ZERO) < 0) {
 
             System.out.println("ATENÇÃO! O seu Porquinho está no vermelho! \nO valor dos gastos ultrapassou o saldo disponível.");
-            System.out.printf("É necessário repor R$%.2f para ficar em dia.%n", Math.abs(sobraValor));
+            System.out.printf("É necessário repor R$%s para ficar em dia.%n", sobraValor.abs().setScale(2, RoundingMode.HALF_UP).toPlainString());
             System.out.println();
         }
 
-        System.out.printf("TOTAL GUARDADO: R$%.2f%n", valorGuardado);
-        System.out.printf("GASTO TOTAL: R$%.2f%n", somaGastos);
-        System.out.printf("VALOR RESTANTE: R$ %.2f%n", sobraValor);
+        System.out.printf("TOTAL GUARDADO: R$%s%n", valorGuardado.setScale(2, RoundingMode.HALF_UP).toPlainString());
+        System.out.printf("GASTO TOTAL: R$%s%n", somaGastos.setScale(2, RoundingMode.HALF_UP).toPlainString());
+        System.out.printf("VALOR RESTANTE: R$ %s%n", sobraValor.setScale(2, RoundingMode.HALF_UP).toPlainString());
         System.out.println();
     }
 }
