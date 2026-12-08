@@ -1,5 +1,4 @@
 import java.math.BigDecimal;
-import java.math.RoundingMode;
 import java.util.InputMismatchException;
 import java.util.Scanner;
 
@@ -47,12 +46,10 @@ public class AlimentarPorquinho {
 
 
         porquinho.alimentarPorquinho(new Deposito(valorAlimentado, categoria));
-        // Solicita ao objeto Porquinho que armazene o valor alimentado em sua lista interna.
-
 
         System.out.println("SEU PORQUINHO FOI ALIMENTADO!");
         System.out.println("Descrição: " + categoria.getNome());
-        System.out.printf("VALOR GUARDADO: R$%s%n", valorAlimentado.setScale(2, RoundingMode.HALF_UP).toPlainString());
+        System.out.printf("VALOR GUARDADO: %s%n", FormatadorMoeda.formatar(valorAlimentado));
         System.out.println();
     }
 }
