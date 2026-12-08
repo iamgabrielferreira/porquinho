@@ -1,5 +1,4 @@
 import java.math.BigDecimal;
-import java.math.RoundingMode;
 
 public class CofreDeValores {
     public static void cofrinho(Porquinho porquinho) {
@@ -18,12 +17,10 @@ public class CofreDeValores {
 
         for (Deposito deposito : porquinho.getDepositos()) {
 
-            System.out.printf("%d- %s | R$ %s | DATA: %s%n",
+            System.out.printf("%d- %s |  %s | DATA: %s%n",
                     numero,
                     deposito.getCategoria().getNome(),
-                    deposito.getValor()
-                            .setScale(2, RoundingMode.HALF_UP)
-                            .toPlainString(),
+                    FormatadorMoeda.formatar(deposito.getValor()),
                     FormatadorData.formatar(deposito.getData()));
 
             System.out.println();
@@ -35,7 +32,7 @@ public class CofreDeValores {
 
         BigDecimal cofreFechado = porquinho.getTotalGuardado();
 
-        System.out.printf("TOTAL DEPOSITADO: R$%s%n", cofreFechado.setScale(2, RoundingMode.HALF_UP).toPlainString());
+        System.out.printf("TOTAL DEPOSITADO: %s%n", FormatadorMoeda.formatar(cofreFechado));
         System.out.println();
     }
 }
