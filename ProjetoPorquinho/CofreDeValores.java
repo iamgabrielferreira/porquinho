@@ -20,7 +20,7 @@ public class CofreDeValores {
 
             System.out.printf("%d- %s | R$ %s | DATA: %s%n",
                     numero,
-                    deposito.getCategoria(),
+                    deposito.getCategoria().getNome(),
                     deposito.getValor()
                             .setScale(2, RoundingMode.HALF_UP)
                             .toPlainString(),
