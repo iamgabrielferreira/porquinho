@@ -1,35 +1,32 @@
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 public abstract class Movimentacao {
-    private double valor;
+    private BigDecimal valor;
     private final LocalDateTime data;
 
-    public Movimentacao(double valor) {
+    public Movimentacao(BigDecimal valor) {
         setValor(valor);
         this.data = LocalDateTime.now();
     }
 
-    public double getValor() {
+    public BigDecimal getValor() {
         return valor;
     }
 
-    private final void setValor(double v) {
-        // final impede que classes filhas sobrescrevam este metodo.
-        if (v <= 0) {
+    private final void setValor(BigDecimal v) {
+        if (v == null || v.compareTo(BigDecimal.ZERO) <= 0) {
             throw new IllegalArgumentException(
                     "O Porquinho não registra movimentações com valores de R$ 0,00 ou negativos."
             );
-        }
-        else {
+        } else {
             valor = v;
         }
     }
 
-    public abstract double getImpacto();
-    // Retorna o impacto da movimentação no saldo: positivo para depósitos e negativo para gastos.
+    public abstract BigDecimal getImpacto();
 
     public abstract String getDescricao();
-    // Retorna descrições.
 
     public LocalDateTime getData() {
         return data;
