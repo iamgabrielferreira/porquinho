@@ -1,4 +1,5 @@
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.InputMismatchException;
 import java.util.Scanner;
 
@@ -6,7 +7,6 @@ public class CadastroGastos {
 
     public static void cadastrarGasto(Porquinho porquinho, Scanner scanner) {
 
-        // Array com todas as constantes do enum (posição 0 = MORADIA, 1 = ALIMENTACAO...)
         Categoria[] todasCategorias = Categoria.values();
 
         System.out.println("=== CADASTRO DE GASTOS ===");
@@ -55,10 +55,9 @@ public class CadastroGastos {
 
         System.out.println("GASTO CADASTRADO COM SUCESSO!");
         System.out.println("DESCRIÇÃO: " + desc);
-        System.out.printf("VALOR GASTO: R$%.2f%n", valor);
+        System.out.printf("VALOR GASTO: R$%s%n", valor.setScale(2, RoundingMode.HALF_UP).toPlainString());
         System.out.println("CATEGORIA: " + categoria.getNome());
         System.out.println("Seu Porquinho já está de olho nesse gasto!");
         System.out.println();
     }
 }
-
