@@ -14,7 +14,7 @@ public abstract class Movimentacao {
         return valor;
     }
 
-    private final void setValor(BigDecimal v) {
+    private void setValor(BigDecimal v) {
         if (v == null || v.compareTo(BigDecimal.ZERO) <= 0) {
             throw new IllegalArgumentException(
                     "O Porquinho não registra movimentações com valores de R$ 0,00 ou negativos."
