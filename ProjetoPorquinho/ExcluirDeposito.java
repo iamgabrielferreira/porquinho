@@ -14,7 +14,7 @@ public class ExcluirDeposito {
 
         }
 
-        CofreDeValores.cofrinho(porquinho);
+        ExibirDeposito.exibirDeposito(porquinho);
 
         if (!confirmacaoExclusao(scanner)) {
             return;
