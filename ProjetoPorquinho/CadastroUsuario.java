@@ -13,13 +13,13 @@ public class CadastroUsuario {
 
         while (usuario == null) {
             System.out.print("Como podemos chamar você?: ");
-            String nome = scanner.nextLine();
+            String nome = LeituraDadosUsuario.lerLinhaOuEncerrar(scanner);
 
             System.out.print("E para mantermos contato, qual é o seu telefone? (DDD, Parênteses e hífen são aceitos): ");
-            String telefone = scanner.nextLine();
+            String telefone = LeituraDadosUsuario.lerLinhaOuEncerrar(scanner);
 
             System.out.print("E qual é o seu melhor email para contato?: ");
-            String email = scanner.nextLine();
+            String email = LeituraDadosUsuario.lerLinhaOuEncerrar(scanner);
 
             try {
                 usuario = new Usuario(nome, telefone, email);
