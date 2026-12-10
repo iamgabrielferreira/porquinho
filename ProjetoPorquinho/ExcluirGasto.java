@@ -16,6 +16,10 @@ public class ExcluirGasto {
 
         ExibirGasto.exibirGasto(porquinho);
 
+        if (!confirmacaoExclusao(scanner)) {
+            return;
+        }
+
         int numero = 0;
 
         while (numero <= 0 || numero > porquinho.getGastos().size()) {
@@ -25,7 +29,7 @@ public class ExcluirGasto {
                 LeituraDadosUsuario.lerLinhaOuEncerrar(scanner);
                 System.out.println();
 
-                if (numero <= 0 || numero > porquinho.getGastos().size()) { 
+                if (numero <= 0 || numero > porquinho.getGastos().size()) {
                     System.out.println("Número inválido. Escolha um gasto seguindo a tabela disponível.");
                     System.out.println();
                 }
@@ -37,16 +41,39 @@ public class ExcluirGasto {
             }
         }
 
-            numero -= 1;
+        numero -= 1;
 
-            GastoPorquinho gastoExcluido = porquinho.excluirGasto(numero);
+        GastoPorquinho gastoExcluido = porquinho.excluirGasto(numero);
 
-            System.out.println("GASTO EXCLUÍDO COM SUCESSO!");
-            System.out.println("DESCRIÇÃO: " + gastoExcluido.getDescricao());
-            System.out.printf("VALOR: %s%n", FormatadorMoeda.formatar(gastoExcluido.getValor()));
-            System.out.println("CATEGORIA: " + gastoExcluido.getCategoria().getNome());
-            System.out.println("DATA: " + FormatadorData.formatar(gastoExcluido.getData()));
-            System.out.println("Esse gasto não faz mais parte do seu Porquinho.");
+        System.out.println("GASTO EXCLUÍDO COM SUCESSO!");
+        System.out.println("DESCRIÇÃO: " + gastoExcluido.getDescricao());
+        System.out.printf("VALOR: %s%n", FormatadorMoeda.formatar(gastoExcluido.getValor()));
+        System.out.println("CATEGORIA: " + gastoExcluido.getCategoria().getNome());
+        System.out.println("DATA: " + FormatadorData.formatar(gastoExcluido.getData()));
+        System.out.println("Esse gasto não faz mais parte do seu Porquinho.");
+        System.out.println();
+    }
+
+    private static boolean confirmacaoExclusao(Scanner scanner) {
+
+        System.out.print("Opa! Deseja mesmo acessar a opção de exclusão? (S/N): ");
+        String confirmacao = LeituraDadosUsuario.lerLinhaOuEncerrar(scanner);
+        System.out.println();
+
+        while (!confirmacao.equalsIgnoreCase("N") && !confirmacao.equalsIgnoreCase("S")) {
+            System.out.println("Informe apenas com (S) ou (N).");
+            System.out.print("Deseja acessar a opção de exclusão?: ");
+            confirmacao = LeituraDadosUsuario.lerLinhaOuEncerrar(scanner);
             System.out.println();
         }
+
+        if (confirmacao.equalsIgnoreCase("N")) {
+            System.out.println("Retornando para o menu...");
+            System.out.println();
+            return false;
+        }
+        else {
+            return true;
+        }
     }
+}
