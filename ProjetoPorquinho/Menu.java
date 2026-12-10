@@ -9,9 +9,10 @@ public class Menu {
     private static final int LISTAR_GASTOS = 3;
     private static final int RESUMO_FINANCEIRO = 4;
     private static final int EXCLUIR_GASTO = 5;
-    private static final int COFRE_VALORES = 6;
-    private static final int EXTRATO = 7;
-    private static final int SAIR = 8;
+    private static final int EXCLUIR_DEPOSITO = 6;
+    private static final int COFRE_VALORES = 7;
+    private static final int EXTRATO = 8;
+    private static final int SAIR = 9;
     private static final int ERRO_LEITURA = Integer.MAX_VALUE;
 
     public static void main(String[] args) {
@@ -55,9 +56,10 @@ public class Menu {
         System.out.println("3- Listar Gastos");
         System.out.println("4- Consultar Resumo Financeiro");
         System.out.println("5- Excluir Gasto");
-        System.out.println("6- Cofre de Valores");
-        System.out.println("7- Extrato");
-        System.out.println("8- Sair do programa");
+        System.out.println("6- Excluir Deposito");
+        System.out.println("7- Cofre de Valores");
+        System.out.println("8- Extrato");
+        System.out.println("9- Sair do programa");
     }
 
     private static int lerOpcao(Scanner scanner) {
@@ -106,6 +108,9 @@ public class Menu {
 
             case EXCLUIR_GASTO ->
                     ExcluirGasto.excluirGasto(porquinho, scanner);
+
+            case EXCLUIR_DEPOSITO ->
+                    ExcluirDeposito.excluirDeposito(porquinho, scanner);
 
             case COFRE_VALORES ->
                     CofreDeValores.cofrinho(porquinho);
