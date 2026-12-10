@@ -51,4 +51,22 @@ public class LeituraDadosUsuario {
         }
         return scanner.nextLine();
     }
+
+    public static void  exibirCategoriaGasto() {
+        Categoria[] categorias = Categoria.values();
+
+        System.out.println("== CATEGORIAS DE GASTOS ==");
+        for (int i = 0; i < categorias.length; i++) {
+            System.out.println((i + 1) + "- " + categorias[i].getNome());
+        }
+    }
+
+    public static void exibirCategoriaDeposito() {
+        CategoriaDeposito[] categorias = CategoriaDeposito.values();
+
+        System.out.println("== CATEGORIAS DE DEPÓSITOS ==");
+        for (int i = 0; i < categorias.length; i++) {
+            System.out.println((i + 1) + "- " + categorias[i].getNome());
+        }
+    }
 }
