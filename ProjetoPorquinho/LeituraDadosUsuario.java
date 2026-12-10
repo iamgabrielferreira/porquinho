@@ -43,7 +43,7 @@ public class LeituraDadosUsuario {
         }
     }
 
-    private static String lerLinhaOuEncerrar(Scanner scanner) {
+    public static String lerLinhaOuEncerrar(Scanner scanner) {
         if (!scanner.hasNextLine()) {
             throw new NoSuchElementException(
                     "Entrada inválida."
@@ -52,4 +52,3 @@ public class LeituraDadosUsuario {
         return scanner.nextLine();
     }
 }
-
