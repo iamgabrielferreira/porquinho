@@ -31,7 +31,7 @@ public class Menu {
 
                 executarOpcao(opcao, usuario, scanner);
             }
-            
+
         } catch (NoSuchElementException e) {
             System.out.println("\\nEntrada encerrada. Até a próxima!");
             System.out.println();
@@ -119,6 +119,8 @@ public class Menu {
             }
 
             case ERRO_LEITURA -> {
+                System.out.println("Opção inválida. Escolha uma opção disponível no menu.");
+                System.out.println();
             }
 
             default ->
