@@ -1,4 +1,5 @@
 import java.util.InputMismatchException;
+import java.util.NoSuchElementException;
 import java.util.Scanner;
 
 public class Menu {
@@ -66,9 +67,12 @@ public class Menu {
             System.out.println("Digite apenas números inteiros no menu.");
             scanner.nextLine();
             System.out.println();
-        }
 
-        return ERRO_LEITURA;
+            return ERRO_LEITURA;
+
+        } catch (NoSuchElementException e) {
+            return SAIR;
+        }
     }
 
     private static void executarOpcao(
