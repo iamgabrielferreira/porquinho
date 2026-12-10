@@ -93,6 +93,23 @@ public class Porquinho {
         return gasto;
     }
 
+    public Deposito excluirDeposito(int indice) {
+
+        List<Deposito> depositos = getDepositos();
+
+        if (indice < 0 || indice >= depositos.size()) {
+            throw new IllegalArgumentException(
+                    "Posição inválida. Digite uma posição existente."
+            );
+        }
+
+        Deposito deposito = depositos.get(indice);
+
+        movimentacoes.remove(deposito);
+
+        return deposito;
+    }
+
     public List<Movimentacao> getMovimentacoes() {
         List<Movimentacao> copia = new ArrayList<>(movimentacoes);
 
