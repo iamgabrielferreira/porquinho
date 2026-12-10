@@ -27,7 +27,7 @@ public class AlimentarPorquinho {
             try {
                 System.out.print("Digite o número da categoria: ");
                 num = scanner.nextInt();
-                scanner.nextLine();
+                LeituraDadosUsuario.lerLinhaOuEncerrar(scanner);
                 System.out.println();
 
                 if (num < 1 || num > todasCategorias.length) {
@@ -38,7 +38,7 @@ public class AlimentarPorquinho {
             } catch (InputMismatchException e) {
                 System.out.println("O Porquinho precisa de um número para escolher a categoria.");
                 System.out.println();
-                scanner.nextLine();
+                LeituraDadosUsuario.lerLinhaOuEncerrar(scanner);
             }
         }
 
