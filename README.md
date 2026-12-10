@@ -1,107 +1,151 @@
 # 🐷 Porquinho de Economia
 
-Projeto de estudo em Java, criado logo após concluir o curso de Java para iniciantes do **Gustavo Guanabara** (Curso em Vídeo).
+Projeto de estudo em Java, criado após concluir o curso de Java para iniciantes do **Gustavo Guanabara** (Curso em Vídeo).
 
-A ideia é simples: um sistema de controle financeiro via terminal que **cresce junto com meu aprendizado**. Cada nova versão introduz um conceito novo de Java — do básico até Spring Boot e API REST.
+A ideia é simples: um sistema de controle financeiro via terminal que **cresce junto com meu aprendizado**. Cada nova etapa introduz novos conceitos de Java, aplicados na prática por meio da evolução do projeto.
 
 > Este repositório também serve como diário técnico da minha evolução como desenvolvedor. Cada commit representa um passo aprendido na prática.
 
 ---
 
-## 🚀 Status atual: v0.2 — Java Básico + Collections
+## 🚀 Status atual
+
+**Em desenvolvimento — POO, tratamento de exceções e organização em pacotes.**
 
 | Funcionalidade | Status |
 |---|---|
 | Menu principal | ✅ |
+| Cadastro de usuário | ✅ |
 | Alimentar Porquinho | ✅ |
-| Cadastro Gastos |✅|
-| Listar Gastos | ✅ |
-| Excluir Gasto | ✅ |
-| Resumo Financeiro| ✅ |
-| Calculadora Financeira | ✅ |
-| Exibir Gasto | ✅ |
-| Leitura Dados Usuário | ✅ |
+| Cadastro de gastos | ✅ |
+| Listagem de movimentações | ✅ |
+| Exclusão de movimentações | ✅ |
+| Extrato financeiro | ✅ |
+| Resumo financeiro | ✅ |
+| Categorias de movimentações | ✅ |
+| Validação de entradas | ✅ |
+| Tratamento de exceções | ✅ |
+| Valores monetários com BigDecimal | ✅ |
+| Organização em pacotes | ✅ |
+| Persistência com JDBC | ⏳ |
 
 ---
 
 ## 🗺️ Roadmap de evolução
 
-```
-v0.1  Java básico + Collections   → menu, cadastro/listagem de gastos ✅
-v0.2  Melhor organização          → métodos, validações, refino de Collections ✅
-v0.3  POO                         → transformar o projeto em classes e objetos
-v0.4  Exceptions + regras         → tratamento de erros e regras de negócio robustas
-v0.5  Banco de dados              → MySQL/PostgreSQL ✅
-v0.6  JDBC                        → Connection, PreparedStatement, ResultSet
-v0.7  DAO                         → separação de responsabilidades
-v0.8  JUnit                       → testes automatizados
-v1.0  Spring Boot + API REST      → projeto vira um backend completo
+```text
+v0.1  Java básico + Collections       → primeiros menus e funcionalidades ✅
+v0.2  Organização e validações        → métodos e refatoração do código ✅
+v0.3  Programação Orientada a Objetos → classes, objetos, encapsulamento e herança ✅
+v0.4  Exceções e regras de negócio    → tratamento de erros e validações ✅
+v0.5  Banco de dados                  → estrutura SQL com PostgreSQL ✅
+v0.6  JDBC                            → conexão entre Java e banco de dados
+v0.7  DAO                             → separação das responsabilidades de acesso a dados
+v0.8  JUnit                           → testes automatizados
+v1.0  Spring Boot + API REST          → evolução para uma aplicação backend
 ```
 
 ---
 
-## 🧠 Conceitos já aplicados
+## 🧠 Conceitos aplicados
 
-* `Scanner` (instância única compartilhada entre métodos)
-* Estruturas de repetição (`while`, `do-while`, `for`)
-* `switch` para controle de menu
-* Tratamento de exceções (`try/catch`, `InputMismatchException`)
-* `ArrayList` e generics (`ArrayList<String>`, `ArrayList<Double>`)
-* Percorrer `ArrayList` por índice usando `.size()` e `.get()`
-* Passagem de parâmetros e coleções por referência entre métodos
-* Validação de entrada do usuário
-* Remove()
+### Java e lógica de programação
+- Variáveis, tipos de dados e estruturas condicionais.
+- Estruturas de repetição (`while`, `do-while`, `for`).
+- `switch` para controle de menu.
+- Métodos, parâmetros e retorno de valores.
+- Collections (`ArrayList`) e generics.
+- Enums para representar categorias.
+
+### Programação Orientada a Objetos
+- Classes, objetos e construtores.
+- Encapsulamento e controle de acesso.
+- Herança e classes abstratas.
+- Polimorfismo.
+- Sobrescrita de métodos.
+- Separação de responsabilidades.
+- Cópias defensivas de coleções.
+
+### Tratamento e validação
+- Exceções com `try/catch`.
+- Validação de entradas do usuário.
+- Tratamento de valores monetários com `BigDecimal`.
+- Formatação de valores e datas.
+- Regras de negócio para as movimentações financeiras.
+
+### Organização do projeto
+- Pacotes Java (`modelo`, `telas` e `utilitarios`).
+- Separação entre modelo, interação com o usuário e funcionalidades auxiliares.
+- Controle de versão com Git e GitHub.
+
 ---
 
-## 🛠️ Como rodar
+## 🛠️ Tecnologias e ferramentas
 
-```bash
-cd ProjetoPorquinho
-javac *.java
-java Menu
+- **Java** — linguagem principal.
+- **PostgreSQL** — estrutura e scripts do banco de dados.
+- **Git e GitHub** — versionamento e organização do projeto.
+- **IntelliJ IDEA** — ambiente de desenvolvimento.
+
+---
+
+## ▶️ Como executar
+
+É necessário ter o JDK instalado.
+
+No PowerShell, abra o terminal na raiz do repositório e execute:
+
+```powershell
+$arquivos = Get-ChildItem -Path ProjetoPorquinho -Recurse -Filter *.java | ForEach-Object { $_.FullName }
+
+javac -d out $arquivos
+
+java -cp out telas.Menu
 ```
+
+O comando compila os arquivos Java e coloca as classes compiladas na pasta `out`.
 
 ---
 
 ## 📁 Estrutura do projeto
 
-```
+```text
 PorquinhoFinanceiro/
-└── ProjetoPorquinho/
-    ├── Menu.java
-    └── AlimentarPorquinho.java
-    └── CadastroGastos.java
-    └── ListarGasto.java
-    └── ResumoFinanceiro.java
-    └── ExcluirGasto.java
-    └── CalculadoraFinanceira.java
-    └── ExibirGasto.java
-    └── LeituraDadosUsuario.
-└── database
-    ├── PostgreSQL
-    └── schema/
-       └── 01_usuarios
-       └──02_depositos
-       └──03_gasto
-    ├── seeds/
-       └──dados_ficticios.sql
+├── ProjetoPorquinho/
+│   ├── modelo/
+│   ├── telas/
+│   ├── utilitarios/
+│   └── README.md
+│
+├── database/
+│   ├── PostgreSQL/
+│   │   ├── schema/
+│   │   └── seeds/
+│   └── README.md
+│
+└── README.md
 ```
+
+### Organização dos pacotes
+
+- **modelo:** entidades, categorias e regras relacionadas aos dados financeiros.
+- **telas:** interação com o usuário, menus, cadastros, consultas e exclusões.
+- **utilitarios:** funcionalidades auxiliares, como leitura, validação e formatação de dados.
 
 ---
 
 ## 💡 Sobre o projeto
 
-Esse projeto **não busca ser perfeito ou "enterprise"** — ele reflete exatamente o nível de conhecimento que eu tenho em cada etapa. A cada nova fase, o código é revisado e evoluído com um propósito: aprender por necessidade, não por modismo.
+O Porquinho não busca ser perfeito ou "enterprise". Ele representa meu processo de aprendizado e evolução como desenvolvedor Java.
+
+Cada funcionalidade é uma oportunidade de aplicar conceitos novos, revisar decisões anteriores e melhorar a qualidade do código.
+
+O objetivo é construir uma base sólida em Java e evoluir gradualmente para desenvolvimento backend, chegando a JDBC, testes automatizados e Spring Boot.
 
 Feedbacks e sugestões são sempre bem-vindos! 🐷
 
 ---
 
-## ⚙️ Ferramentas
-
-![Java](https://img.shields.io/badge/-Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white)
-![Git](https://img.shields.io/badge/-Git-F05032?style=flat-square&logo=git&logoColor=white)
-
 ## 📬 Contato
 
-Acompanhe a evolução também no [LinkedIn](https://www.linkedin.com/in/gabrielferreiradias-ti/) — vou postar as atualizações conforme o projeto avança.
+Acompanhe minha evolução também pelo [LinkedIn](https://www.linkedin.com/in/gabrielferreiradias-ti/) — compartilho por lá as atualizações e aprendizados durante minha jornada como desenvolvedor.

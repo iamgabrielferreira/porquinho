@@ -1,3 +1,8 @@
+package utilitarios;
+
+import modelo.Categoria;
+import modelo.CategoriaDeposito;
+
 import java.math.BigDecimal;
 import java.util.NoSuchElementException;
 import java.util.Scanner;

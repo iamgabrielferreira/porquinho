@@ -1,3 +1,8 @@
+package telas;
+
+import modelo.Usuario;
+import utilitarios.LeituraDadosUsuario;
+
 import java.util.Scanner;
 
 public class CadastroUsuario {

@@ -1,3 +1,10 @@
+package telas;
+
+import modelo.Deposito;
+import modelo.Porquinho;
+import utilitarios.FormatadorData;
+import utilitarios.FormatadorMoeda;
+
 import java.math.BigDecimal;
 
 public class CofreDeValores {

@@ -1,3 +1,11 @@
+package telas;
+
+import modelo.CategoriaDeposito;
+import modelo.Deposito;
+import modelo.Porquinho;
+import utilitarios.FormatadorMoeda;
+import utilitarios.LeituraDadosUsuario;
+
 import java.math.BigDecimal;
 import java.util.InputMismatchException;
 import java.util.Scanner;

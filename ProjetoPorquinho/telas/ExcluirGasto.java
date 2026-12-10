@@ -1,3 +1,11 @@
+package telas;
+
+import modelo.GastoPorquinho;
+import modelo.Porquinho;
+import utilitarios.FormatadorData;
+import utilitarios.FormatadorMoeda;
+import utilitarios.LeituraDadosUsuario;
+
 import java.util.InputMismatchException;
 import java.util.Scanner;
 

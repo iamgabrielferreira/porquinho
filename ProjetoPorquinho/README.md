@@ -2,22 +2,19 @@
 
 Você chegou dentro da pasta onde o Porquinho realmente vive.
 
-Aqui é onde a mágica (e os `try/catch`) acontece — se procura a história completa do projeto, o roadmap e os conceitos aprendidos, dá uma olhada no [README lá da raiz do repositório](../README.md).
+Aqui é onde a mágica (e os `try/catch`) acontece — se procura a história completa do projeto, o roadmap e os conceitos aprendidos, dê uma olhada no [README da raiz do repositório](../README.md).
 
-Por aqui você vai encontrar:
+Por aqui, o código está organizado em três pacotes:
 
-```
-📄 Menu.java                  -> o cérebro do sistema (menu principal)
-📄 AlimentarPorquinho.java    -> onde você guarda dinheiro no porquinho
-📄 CadastroGastos.java        -> onde os gastos são cadastrados
-📄 ListarGasto.java           -> onde todos os gastos são listados
-📄 ExcluirGasto.java          -> onde exclui gastos
-📄 ResumoFinanceiro.java      -> mostra guardado, gasto e restante
-📄 CalculadoraFinanceira.java -> soma uma lista de valores
-📄 ExibirGasto.java           -> exibe a lista numerada de gastos
-📄 LeituraDadosUsuario.java   -> leitura e validação do que o usuário digita
-📄 GastoPorquinho.java -> Getter e Setter de gastos.
-📄 Porquinho.java -> gerencia as listas e os dados financeiros do sistema.
-```
+### 📦 modelo
+Responsável pelas entidades, categorias e regras relacionadas aos dados financeiros do Porquinho.
+
+### 📦 telas
+Responsável pela interação com o usuário, incluindo menus, cadastros, consultas, exclusões e exibição das informações.
+
+### 📦 utilitarios
+Reúne funcionalidades auxiliares reutilizáveis, como leitura e validação de dados e formatação de valores e datas.
+
+Cada pacote possui sua responsabilidade, deixando o projeto mais organizado e facilitando sua manutenção e evolução.
 
 Sinta-se em casa, mas cuidado pra não deixar o porquinho no vermelho. 🐽

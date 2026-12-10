@@ -1,3 +1,10 @@
+package telas;
+
+import modelo.GastoPorquinho;
+import modelo.Porquinho;
+import utilitarios.FormatadorData;
+import utilitarios.FormatadorMoeda;
+
 public class ExibirGasto {
     public static void exibirGasto(Porquinho porquinho) {
 
