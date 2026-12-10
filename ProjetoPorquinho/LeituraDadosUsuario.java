@@ -1,4 +1,5 @@
 import java.math.BigDecimal;
+import java.util.NoSuchElementException;
 import java.util.Scanner;
 
 public class LeituraDadosUsuario {
@@ -40,6 +41,15 @@ public class LeituraDadosUsuario {
 
             return valor;
         }
+    }
+
+    private static String lerLinhaOuEncerrar(Scanner scanner) {
+        if (!scanner.hasNextLine()) {
+            throw new NoSuchElementException(
+                    "Entrada inválida."
+            );
+        }
+        return scanner.nextLine();
     }
 }
 
