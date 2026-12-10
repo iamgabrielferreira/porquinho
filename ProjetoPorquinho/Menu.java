@@ -17,20 +17,28 @@ public class Menu {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 
-        Usuario usuario = CadastroUsuario.cadastrarUsuario(scanner);
+        try {
 
-        exibirBoasVindas(usuario);
+            Usuario usuario = CadastroUsuario.cadastrarUsuario(scanner);
 
-        int opcao = 0;
-        while (opcao != SAIR) {
-            exibirMenu();
+            exibirBoasVindas(usuario);
 
-            opcao = lerOpcao(scanner);
+            int opcao = 0;
+            while (opcao != SAIR) {
+                exibirMenu();
 
-            executarOpcao(opcao, usuario, scanner);
+                opcao = lerOpcao(scanner);
+
+                executarOpcao(opcao, usuario, scanner);
+            }
+            
+        } catch (NoSuchElementException e) {
+            System.out.println("\\nEntrada encerrada. Até a próxima!");
+            System.out.println();
         }
-
-        scanner.close();
+        finally {
+            scanner.close();
+        }
     }
 
     private static void exibirBoasVindas(Usuario usuario) {
