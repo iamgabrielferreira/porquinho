@@ -9,7 +9,7 @@ public class LeituraDadosUsuario {
                                               String avisoEntradaInvalida) {
         while (true) {
             System.out.print(textoPergunta);
-            String entrada = scanner.nextLine().trim().replace(",", ".");
+            String entrada = lerLinhaOuEncerrar(scanner).trim().replace(",", ".");
             System.out.println();
 
             if (entrada.isEmpty()) {
