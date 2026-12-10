@@ -11,11 +11,11 @@ public class CadastroGastos {
         System.out.println("=== CADASTRO DE GASTOS ===");
 
         System.out.print("O que fez seu Porquinho gastar hoje? (Ex: Mercado, Roupas): ");
-        String desc = scanner.nextLine().strip();
+        String desc = LeituraDadosUsuario.lerLinhaOuEncerrar(scanner).strip();
         while (desc.isEmpty()) {
             System.out.println("Seu Porquinho precisa saber onde o dinheiro foi gasto.");
             System.out.print("Informe novamente a descrição do gasto: ");
-            desc = scanner.nextLine().strip();
+            desc = LeituraDadosUsuario.lerLinhaOuEncerrar(scanner).strip();
         }
         BigDecimal valor = LeituraDadosUsuario.lerValorPositivo(scanner,
                 "Quanto o Porquinho desembolsou? R$",
@@ -23,17 +23,14 @@ public class CadastroGastos {
                 "O Porquinho só entende números. Digite um valor válido.");
 
 
-        System.out.println("== CATEGORIAS DE GASTOS ==");
-        for (int i = 0; i < todasCategorias.length; i++) {
-            System.out.println((i + 1) + "- " + todasCategorias[i].getNome());
-        }
+        LeituraDadosUsuario.exibirCategoriaGasto();
 
         int num = 0;
         while (num < 1 || num > todasCategorias.length) {
             try {
                 System.out.print("Digite o número da categoria: ");
                 num = scanner.nextInt();
-                scanner.nextLine();
+                LeituraDadosUsuario.lerLinhaOuEncerrar(scanner);
                 System.out.println();
 
                 if (num < 1 || num > todasCategorias.length) {
@@ -44,7 +41,7 @@ public class CadastroGastos {
             } catch (InputMismatchException e) {
                 System.out.println("O Porquinho precisa de um número para escolher a categoria.");
                 System.out.println();
-                scanner.nextLine();
+                LeituraDadosUsuario.lerLinhaOuEncerrar(scanner);
             }
         }
 

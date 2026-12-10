@@ -17,17 +17,14 @@ public class AlimentarPorquinho {
                 "O Porquinho está com fome! Coloque um valor maior que zero.",
                 "Ih! O Porquinho não come letras! Digite apenas números.");
 
-        System.out.println("== CATEGORIAS DE DEPÓSITOS ==");
-        for (int i = 0; i < todasCategorias.length; i++) {
-            System.out.println((i + 1) + "- " + todasCategorias[i].getNome());
-        }
+        LeituraDadosUsuario.exibirCategoriaDeposito();
 
         int num = 0;
         while (num < 1 || num > todasCategorias.length) {
             try {
                 System.out.print("Digite o número da categoria: ");
                 num = scanner.nextInt();
-                scanner.nextLine();
+                LeituraDadosUsuario.lerLinhaOuEncerrar(scanner);
                 System.out.println();
 
                 if (num < 1 || num > todasCategorias.length) {
@@ -38,7 +35,7 @@ public class AlimentarPorquinho {
             } catch (InputMismatchException e) {
                 System.out.println("O Porquinho precisa de um número para escolher a categoria.");
                 System.out.println();
-                scanner.nextLine();
+                LeituraDadosUsuario.lerLinhaOuEncerrar(scanner);
             }
         }
 

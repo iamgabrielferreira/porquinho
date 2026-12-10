@@ -1,13 +1,13 @@
 import java.math.BigDecimal;
 
 public class GastoPorquinho extends Movimentacao {
-    private String descricao;
-    private Categoria categoria;
+    private final String descricao;
+    private final Categoria categoria;
 
     public GastoPorquinho(String descricao, BigDecimal valor, Categoria categoria) {
         super(valor);
-        setDescricao(descricao);
-        setCategoria(categoria);
+        this.descricao = validarDescricao(descricao);
+        this.categoria = validarCategoria(categoria);
     }
 
     @Override
@@ -15,7 +15,7 @@ public class GastoPorquinho extends Movimentacao {
         return descricao;
     }
 
-    public void setDescricao(String d) {
+    private String validarDescricao(String d) {
         if (d != null) {
             d = d.strip();
         }
@@ -25,24 +25,22 @@ public class GastoPorquinho extends Movimentacao {
                 "Seu Porquinho precisa saber onde o dinheiro foi gasto."
             );
         }
-        else {
-            descricao = d;
-        }
+
+        return d;
     }
 
     public Categoria getCategoria() {
         return categoria;
     }
 
-    public void setCategoria(Categoria cat) {
-        if (cat == null) {
+    private Categoria validarCategoria(Categoria c) {
+        if (c == null) {
             throw new IllegalArgumentException(
                     "O Porquinho aceita apenas gastos que possuem categoria."
             );
         }
-        else {
-            categoria = cat;
-        }
+
+        return c;
     }
 
     @Override

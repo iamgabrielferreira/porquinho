@@ -42,7 +42,7 @@ public class Usuario {
         return dataAcesso;
     }
 
-    public void setNome(String n) {
+    private void setNome(String n) {
         if (n != null) {
             n = n.strip();
         }
@@ -56,37 +56,54 @@ public class Usuario {
         }
     }
 
-    public void setTelefone(String tel) {
-        if (tel != null) {
-            tel = tel.strip();
-        }
 
-        if (tel == null || tel.isEmpty()) {
+    private void setTelefone(String tel) {
+        if (tel == null || tel.isBlank()) {
             throw new IllegalArgumentException(
                     "O Porquinho não permite Usuário sem telefone."
             );
         }
 
-        tel = tel.replaceAll("[^0-9]", ""); // remove tudo que não é dígito
+        tel = tel.strip();
 
-        if (tel.isEmpty()) {
+        if (!tel.matches("^\\+?[0-9() -]+$")) {
             throw new IllegalArgumentException(
-                    "O Porquinho não permite telefone sem números."
+                    "Formato de telefone inválido."
             );
         }
 
-        if (tel.length() < 10 || tel.length() > 11) {
+        tel = tel.replaceAll("[^0-9]", "");
+
+        if (tel.startsWith("55") && tel.length() == 12 || tel.length() == 13) {
+            tel = tel.substring(2);
+        }
+
+        if (tel.length() != 10 && tel.length() != 11) {
             throw new IllegalArgumentException(
-                    "Telefone deve conter entre 10 e 11 dígitos."
+                    "Telefone deve conter DDD e número válido."
             );
         }
-        else {
-            telefone = tel;
+
+        int ddd = Integer.parseInt(tel.substring(0, 2));
+
+        if (ddd < 11 || ddd > 99) {
+            throw new IllegalArgumentException(
+                    "DDD inválido."
+            );
         }
+
+        if (tel.matches("(\\d)\\1+")) {
+            throw new IllegalArgumentException(
+                    "Telefone inválido."
+            );
+        }
+
+        telefone = tel;
     }
 
 
-    public void setEmail(String em) {
+
+    private void setEmail(String em) {
         if (em != null) {
             em = em.strip().toLowerCase();
         }
@@ -106,17 +123,3 @@ public class Usuario {
         }
     }
 }
-
-/*
- * REGEX PARA VALIDAÇÃO DE EMAIL:
- *
- * "^[^@.]+@[^@.]+\\.com$"
- *
- * ^       -> Indica o início da String.
- * [^@.]+  -> Exige um ou mais caracteres diferentes de @ e .
- * @       -> Exige a presença do símbolo @.
- * [^@.]+  -> Exige um ou mais caracteres diferentes de @ e .
- * \\.     -> Exige um ponto literal (.) na String.
- * com     -> Exige o texto "com".
- * $       -> Indica o final da String.
- */

@@ -1,4 +1,5 @@
 import java.util.InputMismatchException;
+import java.util.NoSuchElementException;
 import java.util.Scanner;
 
 public class Menu {
@@ -8,28 +9,37 @@ public class Menu {
     private static final int LISTAR_GASTOS = 3;
     private static final int RESUMO_FINANCEIRO = 4;
     private static final int EXCLUIR_GASTO = 5;
-    private static final int COFRE_VALORES = 6;
-    private static final int EXTRATO = 7;
-    private static final int SAIR = 8;
+    private static final int EXCLUIR_DEPOSITO = 6;
+    private static final int COFRE_VALORES = 7;
+    private static final int EXTRATO = 8;
+    private static final int SAIR = 9;
     private static final int ERRO_LEITURA = Integer.MAX_VALUE;
 
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 
-        Usuario usuario = CadastroUsuario.cadastrarUsuario(scanner);
+        try {
 
-        exibirBoasVindas(usuario);
+            Usuario usuario = CadastroUsuario.cadastrarUsuario(scanner);
 
-        int opcao = 0;
-        while (opcao != SAIR) {
-            exibirMenu();
+            exibirBoasVindas(usuario);
 
-            opcao = lerOpcao(scanner);
+            int opcao = 0;
+            while (opcao != SAIR) {
+                exibirMenu();
 
-            executarOpcao(opcao, usuario, scanner);
+                opcao = lerOpcao(scanner);
+
+                executarOpcao(opcao, usuario, scanner);
+            }
+
+        } catch (NoSuchElementException e) {
+            System.out.println("\\nEntrada encerrada. Até a próxima!");
+            System.out.println();
         }
-
-        scanner.close();
+        finally {
+            scanner.close();
+        }
     }
 
     private static void exibirBoasVindas(Usuario usuario) {
@@ -46,9 +56,10 @@ public class Menu {
         System.out.println("3- Listar Gastos");
         System.out.println("4- Consultar Resumo Financeiro");
         System.out.println("5- Excluir Gasto");
-        System.out.println("6- Cofre de Valores");
-        System.out.println("7- Extrato");
-        System.out.println("8- Sair do programa");
+        System.out.println("6- Excluir Deposito");
+        System.out.println("7- Cofre de Valores");
+        System.out.println("8- Extrato");
+        System.out.println("9- Sair do programa");
     }
 
     private static int lerOpcao(Scanner scanner) {
@@ -66,9 +77,12 @@ public class Menu {
             System.out.println("Digite apenas números inteiros no menu.");
             scanner.nextLine();
             System.out.println();
-        }
 
-        return ERRO_LEITURA;
+            return ERRO_LEITURA;
+
+        } catch (NoSuchElementException e) {
+            return SAIR;
+        }
     }
 
     private static void executarOpcao(
@@ -95,6 +109,9 @@ public class Menu {
             case EXCLUIR_GASTO ->
                     ExcluirGasto.excluirGasto(porquinho, scanner);
 
+            case EXCLUIR_DEPOSITO ->
+                    ExcluirDeposito.excluirDeposito(porquinho, scanner);
+
             case COFRE_VALORES ->
                     CofreDeValores.cofrinho(porquinho);
 
@@ -107,6 +124,8 @@ public class Menu {
             }
 
             case ERRO_LEITURA -> {
+                System.out.println("Opção inválida. Escolha uma opção disponível no menu.");
+                System.out.println();
             }
 
             default ->
