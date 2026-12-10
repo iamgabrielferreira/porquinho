@@ -23,10 +23,7 @@ public class CadastroGastos {
                 "O Porquinho só entende números. Digite um valor válido.");
 
 
-        System.out.println("== CATEGORIAS DE GASTOS ==");
-        for (int i = 0; i < todasCategorias.length; i++) {
-            System.out.println((i + 1) + "- " + todasCategorias[i].getNome());
-        }
+        LeituraDadosUsuario.exibirCategoriaGasto();
 
         int num = 0;
         while (num < 1 || num > todasCategorias.length) {
