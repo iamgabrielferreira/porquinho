@@ -22,10 +22,10 @@ public class ExcluirGasto {
             try {
                 System.out.print("Qual gasto o Porquinho deve remover? Digite o número: ");
                 numero = scanner.nextInt();
-                scanner.nextLine();
+                LeituraDadosUsuario.lerLinhaOuEncerrar(scanner);
                 System.out.println();
 
-                if (numero <= 0 || numero > porquinho.getGastos().size()) { // Feedback para o user
+                if (numero <= 0 || numero > porquinho.getGastos().size()) { 
                     System.out.println("Número inválido. Escolha um gasto seguindo a tabela disponível.");
                     System.out.println();
                 }
@@ -33,7 +33,7 @@ public class ExcluirGasto {
             } catch (InputMismatchException e) {
                 System.out.println("O Porquinho precisa de um número para encontrar o gasto.");
                 System.out.println();
-                scanner.nextLine();
+                LeituraDadosUsuario.lerLinhaOuEncerrar(scanner);
             }
         }
 
