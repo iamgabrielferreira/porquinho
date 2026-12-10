@@ -42,7 +42,7 @@ public class Usuario {
         return dataAcesso;
     }
 
-    public void setNome(String n) {
+    private void setNome(String n) {
         if (n != null) {
             n = n.strip();
         }
@@ -57,7 +57,7 @@ public class Usuario {
     }
 
 
-    public void setTelefone(String tel) {
+    private void setTelefone(String tel) {
         if (tel == null || tel.isBlank()) {
             throw new IllegalArgumentException(
                     "O Porquinho não permite Usuário sem telefone."
@@ -103,7 +103,7 @@ public class Usuario {
 
 
 
-    public void setEmail(String em) {
+    private void setEmail(String em) {
         if (em != null) {
             em = em.strip().toLowerCase();
         }
