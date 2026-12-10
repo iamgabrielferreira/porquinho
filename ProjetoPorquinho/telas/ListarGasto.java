@@ -1,3 +1,7 @@
+package telas;
+
+import modelo.Porquinho;
+
 public class ListarGasto {
     public static void listarGasto(Porquinho porquinho) {
 

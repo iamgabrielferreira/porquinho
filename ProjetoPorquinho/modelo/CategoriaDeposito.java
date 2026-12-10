@@ -1,3 +1,5 @@
+package modelo;
+
 public enum CategoriaDeposito {
     SALARIO("Salário"),
     PRESENTE("Presente"),

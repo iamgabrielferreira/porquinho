@@ -1,3 +1,8 @@
+package telas;
+
+import modelo.Porquinho;
+import utilitarios.FormatadorMoeda;
+
 import java.math.BigDecimal;
 
 public class ResumoFinanceiro {

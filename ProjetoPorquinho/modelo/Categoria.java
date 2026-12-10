@@ -1,3 +1,5 @@
+package modelo;
+
 public enum Categoria {
     MORADIA("Moradia"),
     ALIMENTACAO("Alimentação"),

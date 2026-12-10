@@ -1,3 +1,8 @@
+package telas;
+
+import modelo.Porquinho;
+import modelo.Usuario;
+
 import java.util.InputMismatchException;
 import java.util.NoSuchElementException;
 import java.util.Scanner;
@@ -51,7 +56,7 @@ public class Menu {
 
     private static void exibirMenu() {
         System.out.println("=== MENU PORQUINHO ===");
-        System.out.println("1- Alimentar o Porquinho");
+        System.out.println("1- Alimentar Porquinho");
         System.out.println("2- Cadastrar Gasto");
         System.out.println("3- Listar Gastos");
         System.out.println("4- Consultar Resumo Financeiro");
