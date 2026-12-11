@@ -7,10 +7,10 @@ import utilitarios.FormatadorMoeda;
 import utilitarios.LeituraDadosUsuario;
 
 import java.math.BigDecimal;
-import java.util.InputMismatchException;
 import java.util.Scanner;
 
 public class AlimentarPorquinho {
+
     private static final String EMOJI_PORQUINHO = "\uD83D\uDC37";
 
     public static void alimentarPorquinho(Porquinho porquinho, Scanner scanner) {
@@ -20,35 +20,33 @@ public class AlimentarPorquinho {
         System.out.println("=== ALIMENTAR PORQUINHO ===");
         System.out.println();
 
-        BigDecimal valorAlimentado = LeituraDadosUsuario.lerValorPositivo(scanner,
+        BigDecimal valorAlimentado = LeituraDadosUsuario.lerValorPositivo(
+                scanner,
                 EMOJI_PORQUINHO + " Hora de alimentar o Porquinho! Quanto você quer guardar? R$",
                 "O Porquinho está com fome! Coloque um valor maior que zero.",
-                "Ih! O Porquinho não come letras! Digite apenas números.");
+                "Informe um valor.",
+                "Ih! O Porquinho não come letras! Digite apenas números.",
+                "Digite um valor com no máximo duas casas decimais.",
+                "Não há mais dados de entrada disponíveis."
+        );
 
-        LeituraDadosUsuario.exibirCategoriaDeposito();
+        System.out.println("== CATEGORIAS DE DEPÓSITOS ==");
 
-        int num = 0;
-        while (num < 1 || num > todasCategorias.length) {
-            try {
-                System.out.print("Digite o número da categoria: ");
-                num = scanner.nextInt();
-                LeituraDadosUsuario.lerLinhaOuEncerrar(scanner);
-                System.out.println();
-
-                if (num < 1 || num > todasCategorias.length) {
-                    System.out.println("Número inválido. Escolha uma categoria da lista.");
-                    System.out.println();
-                }
-
-            } catch (InputMismatchException e) {
-                System.out.println("O Porquinho precisa de um número para escolher a categoria.");
-                System.out.println();
-                LeituraDadosUsuario.lerLinhaOuEncerrar(scanner);
-            }
+        for (int i = 0; i < todasCategorias.length; i++) {
+            System.out.println((i + 1) + "- " + todasCategorias[i].getNome());
         }
 
-        CategoriaDeposito categoria = todasCategorias[num - 1];
+        int num = LeituraDadosUsuario.lerOpcaoNumerica(
+                scanner,
+                1,
+                todasCategorias.length,
+                "Digite o número da categoria: ",
+                "Número inválido. Escolha uma categoria da lista.",
+                "O Porquinho precisa de um número para escolher a categoria.",
+                "Não há mais dados de entrada disponíveis."
+        );
 
+        CategoriaDeposito categoria = todasCategorias[num - 1];
 
         porquinho.alimentarPorquinho(new Deposito(valorAlimentado, categoria));
 
