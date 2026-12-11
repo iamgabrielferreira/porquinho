@@ -30,7 +30,7 @@ public class ResumoFinanceiro {
 
         System.out.printf("TOTAL GUARDADO: %s%n", FormatadorMoeda.formatar(valorGuardado));
         System.out.printf("GASTO TOTAL: %s%n", FormatadorMoeda.formatar(somaGastos));
-        System.out.printf("VALOR RESTANTE:  %s%n", FormatadorMoeda.formatar(sobraValor));
+        System.out.printf("VALOR RESTANTE:  %s%n", FormatadorMoeda.formatar(sobraValor.abs()));
         System.out.println();
     }
 }
