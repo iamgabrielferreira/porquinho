@@ -6,7 +6,7 @@ import java.util.Comparator;
 import java.util.List;
 
 public class Porquinho {
-    private ArrayList<Movimentacao> movimentacoes = new ArrayList<>();
+    private final List<Movimentacao> movimentacoes = new ArrayList<>();
 
     public Porquinho () {
     }
