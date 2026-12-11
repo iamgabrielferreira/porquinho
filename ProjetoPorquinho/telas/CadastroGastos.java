@@ -13,7 +13,6 @@ public class CadastroGastos {
     public static void cadastrarGasto(Porquinho porquinho, Scanner scanner) {
 
         Categoria[] todasCategorias = Categoria.values();
-        String mensagemEOF = "Não há mais dados de entrada disponíveis.";
 
         System.out.println("=== CADASTRO DE GASTOS ===");
         System.out.println();
@@ -23,7 +22,7 @@ public class CadastroGastos {
                 "O que fez seu Porquinho gastar hoje? (Ex: Mercado, Roupas): ",
                 "Seu Porquinho precisa saber onde o dinheiro foi gasto.",
                 "Informe novamente a descrição do gasto: ",
-                mensagemEOF
+                "Não há mais dados de entrada disponíveis."
         );
 
         BigDecimal valor = LeituraDadosUsuario.lerValorPositivo(
@@ -33,7 +32,7 @@ public class CadastroGastos {
                 "Informe um valor.",
                 "O Porquinho só entende números. Digite um valor válido.",
                 "Digite um valor com no máximo duas casas decimais.",
-                mensagemEOF
+                "Não há mais dados de entrada disponíveis."
         );
 
         System.out.println("== CATEGORIAS DE GASTOS ==");
@@ -49,7 +48,7 @@ public class CadastroGastos {
                 "Digite uma opção: ",
                 "Opção inválida. Escolha um número dentro do intervalo permitido.",
                 "O Porquinho precisa de um número para escolher a categoria.",
-                mensagemEOF
+                "Não há mais dados de entrada disponíveis."
         );
 
         Categoria categoria = todasCategorias[num - 1];
