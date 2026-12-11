@@ -6,6 +6,7 @@ import utilitarios.LeituraDadosUsuario;
 import java.util.Scanner;
 
 public class CadastroUsuario {
+
     public static Usuario cadastrarUsuario(Scanner scanner) {
 
         Usuario usuario = null;
@@ -17,14 +18,24 @@ public class CadastroUsuario {
         System.out.println();
 
         while (usuario == null) {
+
             System.out.print("Como podemos chamar você?: ");
-            String nome = LeituraDadosUsuario.lerLinhaOuEncerrar(scanner);
+            String nome = LeituraDadosUsuario.lerLinhaOuEncerrar(
+                    scanner,
+                    "O Porquinho não recebeu mais dados de entrada. Encerrando o cadastro."
+            );
 
             System.out.print("E para mantermos contato, qual é o seu telefone? (DDD, Parênteses e hífen são aceitos): ");
-            String telefone = LeituraDadosUsuario.lerLinhaOuEncerrar(scanner);
+            String telefone = LeituraDadosUsuario.lerLinhaOuEncerrar(
+                    scanner,
+                    "O Porquinho não recebeu mais dados de entrada. Encerrando o cadastro."
+            );
 
             System.out.print("E qual é o seu melhor email para contato?: ");
-            String email = LeituraDadosUsuario.lerLinhaOuEncerrar(scanner);
+            String email = LeituraDadosUsuario.lerLinhaOuEncerrar(
+                    scanner,
+                    "O Porquinho não recebeu mais dados de entrada. Encerrando o cadastro."
+            );
 
             try {
                 usuario = new Usuario(nome, telefone, email);
@@ -36,9 +47,11 @@ public class CadastroUsuario {
                 System.out.println();
             }
         }
+
         System.out.println("Oba, " + usuario.getNome() + "! Agora você faz parte do Porquinho. Cadastro realizado com sucesso!");
         System.out.println();
 
         return usuario;
     }
 }
+
