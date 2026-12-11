@@ -39,7 +39,7 @@ public class Menu {
             }
 
         } catch (NoSuchElementException e) {
-            System.out.println("\\nEntrada encerrada. Até a próxima!");
+            System.out.println("\nEntrada encerrada. Até a próxima!");
             System.out.println();
         }
         finally {
