@@ -76,7 +76,7 @@ public class Usuario {
 
         tel = tel.replaceAll("[^0-9]", "");
 
-        if (tel.startsWith("55") && tel.length() == 12 || tel.length() == 13) {
+        if (tel.startsWith("55") && (tel.length() == 12 || tel.length() == 13)) {
             tel = tel.substring(2);
         }
 
