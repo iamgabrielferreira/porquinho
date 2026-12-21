@@ -10,7 +10,7 @@ A ideia é simples: um sistema de controle financeiro via terminal que **cresce 
 
 ## 🚀 Status atual
 
-**Em desenvolvimento — POO, tratamento de exceções e organização em pacotes.**
+**Em desenvolvimento — POO, tratamento de exceções, organização em pacotes e início dos testes automatizados.**
 
 | Funcionalidade | Status |
 |---|---|
@@ -27,6 +27,8 @@ A ideia é simples: um sistema de controle financeiro via terminal que **cresce 
 | Tratamento de exceções | ✅ |
 | Valores monetários com BigDecimal | ✅ |
 | Organização em pacotes | ✅ |
+| Projeto estruturado com Maven | ✅ |
+| Testes automatizados com JUnit 5 | ⏳ |
 | Persistência com JDBC | ⏳ |
 
 ---
@@ -41,7 +43,7 @@ v0.4  Exceções e regras de negócio    → tratamento de erros e validações 
 v0.5  Banco de dados                  → estrutura SQL com PostgreSQL ✅
 v0.6  JDBC                            → conexão entre Java e banco de dados
 v0.7  DAO                             → separação das responsabilidades de acesso a dados
-v0.8  JUnit                           → testes automatizados
+v0.8  JUnit e Maven                   → testes automatizados e build com Maven ⏳
 v1.0  Spring Boot + API REST          → evolução para uma aplicação backend
 ```
 
@@ -76,13 +78,16 @@ v1.0  Spring Boot + API REST          → evolução para uma aplicação backen
 ### Organização do projeto
 - Pacotes Java (`modelo`, `telas` e `utilitarios`).
 - Separação entre modelo, interação com o usuário e funcionalidades auxiliares.
+- Projeto Maven (`pom.xml` e estrutura `src/main` e `src/test`).
 - Controle de versão com Git e GitHub.
 
 ---
 
 ## 🛠️ Tecnologias e ferramentas
 
-- **Java** — linguagem principal.
+- **Java (JDK 26)** — linguagem principal.
+- **Maven** — gerenciamento de dependências e build do projeto.
+- **JUnit 5** — testes automatizados.
 - **PostgreSQL** — estrutura e scripts do banco de dados.
 - **Git e GitHub** — versionamento e organização do projeto.
 - **IntelliJ IDEA** — ambiente de desenvolvimento.
@@ -91,19 +96,23 @@ v1.0  Spring Boot + API REST          → evolução para uma aplicação backen
 
 ## ▶️ Como executar
 
-É necessário ter o JDK instalado.
+É necessário ter o **JDK** e o **Maven** instalados.
 
 No PowerShell, abra o terminal na raiz do repositório e execute:
 
 ```powershell
-$arquivos = Get-ChildItem -Path ProjetoPorquinho -Recurse -Filter *.java | ForEach-Object { $_.FullName }
+mvn compile
 
-javac -d out $arquivos
-
-java -cp out telas.Menu
+java -cp target/classes telas.Menu
 ```
 
-O comando compila os arquivos Java e coloca as classes compiladas na pasta `out`.
+O comando `mvn compile` compila os arquivos Java e coloca as classes compiladas na pasta `target/classes`. O segundo comando executa o programa a partir do menu principal.
+
+Para rodar os testes automatizados:
+
+```powershell
+mvn test
+```
 
 ---
 
@@ -111,11 +120,12 @@ O comando compila os arquivos Java e coloca as classes compiladas na pasta `out`
 
 ```text
 PorquinhoFinanceiro/
-├── ProjetoPorquinho/
-│   ├── modelo/
-│   ├── telas/
-│   ├── utilitarios/
-│   └── README.md
+├── src/
+│   ├── main/java/
+│   │   ├── modelo/
+│   │   ├── telas/
+│   │   └── utilitarios/
+│   └── test/java/
 │
 ├── database/
 │   ├── PostgreSQL/
@@ -123,6 +133,7 @@ PorquinhoFinanceiro/
 │   │   └── seeds/
 │   └── README.md
 │
+├── pom.xml
 └── README.md
 ```
 
